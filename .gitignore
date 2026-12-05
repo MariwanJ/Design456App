@@ -13,6 +13,7 @@ Design456App.make
 
 .vscode/
 *.sln
+*.slnx
 *.vcxproj
 
 Design456App/*.json
