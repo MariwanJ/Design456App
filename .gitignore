@@ -12,7 +12,7 @@ Design456App.make
 *.user
 
 .vscode/
-*.sln
+*.sln*
 *.slnx
 *.vcxproj
 
