@@ -39,7 +39,7 @@ namespace FR {
         m_cornerRadius = 3.0f;
         m_dragging = false;
         m_font.lblAlign = NVG_ALIGN_BOTTOM_CENTER;
-        m_knobDim.radious = 11.2;
+        m_knobDim.radius = 11.2;
         m_wdgType = FRTK_SLIDER_WIDGET;
     }
 
@@ -72,14 +72,14 @@ namespace FR {
             testBound = (
                 mouse.activeX >= X &&
                 mouse.activeX <= X + m_w &&
-                mouse.activeY >= Y + m_h * 0.5f - m_knobDim.radious * 2 &&
-                mouse.activeY <= Y + m_h * 0.5f + m_knobDim.radious * 2
+                mouse.activeY >= Y + m_h * 0.5f - m_knobDim.radius * 2 &&
+                mouse.activeY <= Y + m_h * 0.5f + m_knobDim.radius * 2
                 );
         }
         else {
             testBound = (
-                mouse.activeX >= X + m_w * 0.5f - m_knobDim.radious * 2 &&
-                mouse.activeX <= X + m_w * 0.5f + m_knobDim.radious * 2 &&
+                mouse.activeX >= X + m_w * 0.5f - m_knobDim.radius * 2 &&
+                mouse.activeX <= X + m_w * 0.5f + m_knobDim.radius * 2 &&
                 mouse.activeY >= Y &&
                 mouse.activeY <= Y + m_h
                 );
@@ -125,7 +125,7 @@ namespace FR {
                 if (m_sliderType == H_SLIDER) {
                     float deltaX =  mouse.activeX- mouse.prevX  ;
                     float kshadow = 3;
-                    float trackW = m_w - 2.0f * (m_knobDim.radious + kshadow);
+                    float trackW = m_w - 2.0f * (m_knobDim.radius + kshadow);
                     float sign = (deltaX < 0) ? -1.0f : 1.0f;
                     if (m_stepSize > 0.5f) {
                         m_accumulated += deltaX;
@@ -143,7 +143,7 @@ namespace FR {
                     float deltaY = mouse.prevY - mouse.activeY; // inverted: up = more
 
                     float kshadow = 3;
-                    float trackH = m_h - 2.0f * (m_knobDim.radious + kshadow);
+                    float trackH = m_h - 2.0f * (m_knobDim.radius + kshadow);
                     float sign = (deltaY < 0) ? -1.0f : 1.0f;
 
                     if (m_stepSize > 0.5f) {
@@ -232,8 +232,8 @@ namespace FR {
             m_knobDim.pos.x = m_x + m_w;
             m_knobDim.pos.y = m_y + m_h * 0.50f;
             float kshadow = 3;
-            float startX = m_x + m_knobDim.radious + kshadow;
-            float widthX = m_w - 2.0f * (m_knobDim.radious + kshadow);
+            float startX = m_x + m_knobDim.radius + kshadow;
+            float widthX = m_w - 2.0f * (m_knobDim.radius + kshadow);
 
             float knobX = startX + (m_value - m_range.min) / (m_range.max - m_range.min) * widthX;
             float knobY = m_knobDim.pos.y + 0.5f;
@@ -264,12 +264,12 @@ namespace FR {
                 nvgFill(m_vg);
             }
 
-            NVGpaint knobShadow = nvgRadialGradient(m_vg, knobX, knobY, m_knobDim.radious - kshadow, m_knobDim.radious + kshadow, nvgRGBAf(0.0f, 0.0f, 0.0f, 0.25f), nvgRGBAf(FR_BLACK));
-            NVGpaint knob = nvgLinearGradient(m_vg, m_x, m_knobDim.pos.y - m_knobDim.radious, m_x, m_knobDim.pos.y + m_knobDim.radious, glmToNVG(m_nobColor.knob), glmToNVG(m_nobColor.shadow));
-            NVGpaint knobReverse = nvgLinearGradient(m_vg, m_x, m_knobDim.pos.y - m_knobDim.radious, m_x, m_knobDim.pos.y + m_knobDim.radious, glmToNVG(m_color), glmToNVG(m_nobColor.shadow));
+            NVGpaint knobShadow = nvgRadialGradient(m_vg, knobX, knobY, m_knobDim.radius - kshadow, m_knobDim.radius + kshadow, nvgRGBAf(0.0f, 0.0f, 0.0f, 0.25f), nvgRGBAf(FR_BLACK));
+            NVGpaint knob = nvgLinearGradient(m_vg, m_x, m_knobDim.pos.y - m_knobDim.radius, m_x, m_knobDim.pos.y + m_knobDim.radius, glmToNVG(m_nobColor.knob), glmToNVG(m_nobColor.shadow));
+            NVGpaint knobReverse = nvgLinearGradient(m_vg, m_x, m_knobDim.pos.y - m_knobDim.radius, m_x, m_knobDim.pos.y + m_knobDim.radius, glmToNVG(m_color), glmToNVG(m_nobColor.shadow));
 
             nvgBeginPath(m_vg);
-            nvgCircle(m_vg, knobX, knobY, m_knobDim.radious);
+            nvgCircle(m_vg, knobX, knobY, m_knobDim.radius);
             nvgStrokeColor(m_vg, glmToNVG(m_bkg_color));
             nvgFillPaint(m_vg, knob);
             nvgStroke(m_vg);
@@ -277,7 +277,7 @@ namespace FR {
 
             // Knob inner
             nvgBeginPath(m_vg);
-            nvgCircle(m_vg, knobX, knobY, m_knobDim.radious / 2.0f);
+            nvgCircle(m_vg, knobX, knobY, m_knobDim.radius / 2.0f);
             if (!m_dragging)
                 nvgFillColor(m_vg, glmToNVG(m_nobColor.inner));
             else
@@ -291,8 +291,8 @@ namespace FR {
             m_knobDim.pos.x = m_x + m_w * 0.5f;
             m_knobDim.pos.y = m_y;                          // top of widget
             float kshadow = 3;
-            float startY = m_y + m_knobDim.radious + kshadow;
-            float heightY = m_h - 2.0f * (m_knobDim.radious + kshadow);
+            float startY = m_y + m_knobDim.radius + kshadow;
+            float heightY = m_h - 2.0f * (m_knobDim.radius + kshadow);
 
             // knob travels top - bottom, but value increases upward
             float knobY = startY + (1.0f - (m_value - m_range.min) / (m_range.max - m_range.min)) * heightY;
@@ -326,17 +326,17 @@ namespace FR {
             }
 
             // Knob shadow
-            NVGpaint knobShadow = nvgRadialGradient(m_vg, knobX, knobY, m_knobDim.radious - kshadow,
-                m_knobDim.radious + kshadow, nvgRGBAf(0.0f, 0.0f, 0.0f, 0.25f), nvgRGBAf(FR_BLACK));
+            NVGpaint knobShadow = nvgRadialGradient(m_vg, knobX, knobY, m_knobDim.radius - kshadow,
+                m_knobDim.radius + kshadow, nvgRGBAf(0.0f, 0.0f, 0.0f, 0.25f), nvgRGBAf(FR_BLACK));
 
             // Knob gradients
-            NVGpaint knob = nvgLinearGradient(m_vg, m_knobDim.pos.x - m_knobDim.radious, m_y, m_knobDim.pos.x + m_knobDim.radious, m_y,
+            NVGpaint knob = nvgLinearGradient(m_vg, m_knobDim.pos.x - m_knobDim.radius, m_y, m_knobDim.pos.x + m_knobDim.radius, m_y,
                 glmToNVG(m_nobColor.knob), glmToNVG(m_nobColor.shadow));
-            NVGpaint knobReverse = nvgLinearGradient(m_vg, m_knobDim.pos.x - m_knobDim.radious, m_y, m_knobDim.pos.x + m_knobDim.radious,
+            NVGpaint knobReverse = nvgLinearGradient(m_vg, m_knobDim.pos.x - m_knobDim.radius, m_y, m_knobDim.pos.x + m_knobDim.radius,
                 m_y, glmToNVG(m_color), glmToNVG(m_nobColor.shadow));
 
             nvgBeginPath(m_vg);
-            nvgCircle(m_vg, knobX, knobY, m_knobDim.radious);
+            nvgCircle(m_vg, knobX, knobY, m_knobDim.radius);
             nvgStrokeColor(m_vg, glmToNVG(m_bkg_color));
             nvgFillPaint(m_vg, knob);
             nvgStroke(m_vg);
@@ -344,7 +344,7 @@ namespace FR {
 
             // Knob inner
             nvgBeginPath(m_vg);
-            nvgCircle(m_vg, knobX, knobY, m_knobDim.radious / 2.0f);
+            nvgCircle(m_vg, knobX, knobY, m_knobDim.radius / 2.0f);
 
             if (!m_dragging)
                 nvgFillColor(m_vg, glmToNVG(m_nobColor.inner));

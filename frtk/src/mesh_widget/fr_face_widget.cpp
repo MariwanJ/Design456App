@@ -31,10 +31,10 @@
 namespace FR {
     Fr_Face_Widget::Fr_Face_Widget(std::string label): Fr_Widget(label), m_pointPicker(false)
     {
-        std::vector<MyMesh::VertexHandle> vertexHandles;
+        std::vector<MyMesh_t::VertexHandle> vertexHandles;
         for (size_t i = 0; i < m_vertices->size(); i += 3) {
-            MyMesh::Point p(m_vertices->at(i), m_vertices->at(i + 1), m_vertices->at(i + 2));
-            MyMesh::VertexHandle vh = m_mesh.add_vertex(p);
+            MyMesh_t::Point p(m_vertices->at(i), m_vertices->at(i + 1), m_vertices->at(i + 2));
+            MyMesh_t::VertexHandle vh = m_mesh.add_vertex(p);
             vertexHandles.push_back(vh);
         }
 
@@ -47,7 +47,7 @@ namespace FR {
         m_lineType = FR_CLOSED_LOOP;
     }
 
-    Fr_Face_Widget::Fr_Face_Widget(const MyMesh& mesh, std::string label): 
+    Fr_Face_Widget::Fr_Face_Widget(const MyMesh_t& mesh, std::string label): 
         Fr_Widget(mesh, label), m_pointPicker(false)
     {
     }

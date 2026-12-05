@@ -34,16 +34,16 @@ namespace FR {
         m_normals = std::make_shared<std::vector<float>>();
         m_textureCoord = std::make_shared<std::vector<float>>();
         bool wasFake = false;
-        std::vector<MyMesh::VertexHandle> vertexHandles;
-        MyMesh::Point p;
-        std::vector<MyMesh::EdgeHandle> edgeHandles;
+        std::vector<MyMesh_t::VertexHandle> vertexHandles;
+        MyMesh_t::Point p;
+        std::vector<MyMesh_t::EdgeHandle> edgeHandles;
         
         size_t vertexCount = m_vertices ? m_vertices->size() / 3 : 0;
         if (vertexCount < 2) {
             throw std::runtime_error("Fr_Line_Widget requires at least 2 vertices.");
         }
         for (size_t i = 0; i + 2 < m_vertices->size(); i += 3) {
-            p = MyMesh::Point(m_vertices->at(i), m_vertices->at(i + 1), m_vertices->at(i + 2));
+            p = MyMesh_t::Point(m_vertices->at(i), m_vertices->at(i + 1), m_vertices->at(i + 2));
             auto vh = m_mesh.add_vertex(p);
             m_mesh.property(m_mesh.v_selected, vh) = false;
             m_mesh.property(m_mesh.v_fake, vh) = false;
@@ -86,7 +86,7 @@ namespace FR {
         m_mesh.property(m_mesh.m_fake) = wasFake;
     }
 
-    Fr_Line_Widget::Fr_Line_Widget(MyMesh& mesh, std::string label):Fr_Widget(mesh,label)
+    Fr_Line_Widget::Fr_Line_Widget(MyMesh_t& mesh, std::string label):Fr_Widget(mesh,label)
     {
     }
 

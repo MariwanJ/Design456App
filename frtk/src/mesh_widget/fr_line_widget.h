@@ -7,7 +7,7 @@ namespace FR {
     class FRTK_API Fr_Line_Widget : public Fr_Widget {
     public:
         Fr_Line_Widget(std::string label = "");
-        Fr_Line_Widget(MyMesh & mesh, std::string label = "");
+        Fr_Line_Widget(MyMesh_t & mesh, std::string label = "");
         virtual ~Fr_Line_Widget();
         //Default constructor is disallowed
         Fr_Line_Widget() = delete;

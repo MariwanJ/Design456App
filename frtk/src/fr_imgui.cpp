@@ -48,7 +48,7 @@ namespace FR {
         cam.getCamData(data);
         ImGuizmo::SetRect(0.f, 0.f, (float)w(), (float)h());
         glm::mat4 view = cam.GetViewMatrix();
-        float viewManipulateSize = 100.0f;
+        int viewManipulateSize = 100;
 
         ImVec2 pos(x() + w() - (int)viewManipulateSize, y() + 105);
         ImVec2 size(viewManipulateSize, viewManipulateSize);

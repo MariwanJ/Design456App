@@ -66,7 +66,7 @@ namespace FR {
         m_shader = std::make_shared<Shader_t>();
     }
 
-    Fr_Widget::Fr_Widget(const MyMesh& mesh, std::string label) : Fr_Widget(label)
+    Fr_Widget::Fr_Widget(const MyMesh_t& mesh, std::string label) : Fr_Widget(label)
     {
         m_mesh = mesh;
     }
@@ -137,12 +137,12 @@ namespace FR {
         }
 
         // Create OpenMesh vertices
-        std::vector<MyMesh::VertexHandle> vhandles;
+        std::vector<MyMesh_t::VertexHandle> vhandles;
         vhandles.reserve(nVertices);
 
         for (size_t i = 0; i < nVertices; ++i)
         {
-            MyMesh::Point p(
+            MyMesh_t::Point p(
                 (*m_vertices)[3 * i + 0],
                 (*m_vertices)[3 * i + 1],
                 (*m_vertices)[3 * i + 2]);
@@ -152,7 +152,7 @@ namespace FR {
         const size_t triangleCount = m_indices->size() / 3;
         for (size_t i = 0; i < triangleCount; ++i)
         {
-            std::vector<MyMesh::VertexHandle> faceV;
+            std::vector<MyMesh_t::VertexHandle> faceV;
             faceV.reserve(3);
             for (int j = 0; j < 3; ++j)
             {
@@ -177,7 +177,7 @@ namespace FR {
         glm::vec3 origin = m_boundBox->Center();
         origin.z = m_boundBox->minZ();
 
-        MyMesh::Point offset(origin.x, origin.y, origin.z);
+        MyMesh_t::Point offset(origin.x, origin.y, origin.z);
 
         for (auto vh : m_mesh.vertices())
         {
@@ -223,7 +223,7 @@ namespace FR {
 
         for (auto vit = m_mesh.vertices_begin(); vit != m_mesh.vertices_end(); ++vit)
         {
-            const MyMesh::Point& p = m_mesh.point(*vit);
+            const MyMesh_t::Point& p = m_mesh.point(*vit);
 
             m_vertices->emplace_back(static_cast<float>(p[0]));
             m_vertices->emplace_back(static_cast<float>(p[1]));

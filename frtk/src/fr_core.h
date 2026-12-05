@@ -43,8 +43,6 @@
 //NanoVG
 #include <nanovg.h>
 #include <nanovg_gl.h>
-
-
 #include <fr_core_macros.h>
 
 #undef None                      // Fix X11 macro conflict
@@ -55,9 +53,7 @@
 
 // Standard Libraries
 
-
-
-//beep 
+//beep
 #if defined(_WIN32)
 #include <windows.h>
 #define FRTK_BEEP MessageBeep(MB_ICONASTERISK)
@@ -105,13 +101,15 @@
 // STB Image
 #include <stb_image.h>
 
-// OpenMesh
-// Must be included after GLAD/OpenGL
-using MyMesh = FR::FrOpenMesh;
+
 
 // FRTK Core
 namespace FR {
-    // VBO buffers
+    // Type alias for the mesh type
+    // OpenMesh
+    // Must be included after GLAD/OpenGL
+   // using MyMesh_t = FrOpenMesh;
+
    // VBO buffers
     constexpr int NUM_OF_VBO_BUFFERS = 5;
     constexpr int POSITION_VERTEX_VB = 0;
@@ -182,7 +180,7 @@ namespace FR {
 
     typedef struct {
         dimPos_float_t pos;
-        float radious;
+        float radius;
     } circle_posRadius_t;
 
 
@@ -275,7 +273,7 @@ namespace FR {
         FR_LEFT_PUSH,
         FR_RIGHT_PUSH,
         FR_MIDDLE_PUSH,
-        
+
         FR_LEFT_DCLICK,
         FR_MIDDLE_DCLICK,
         FR_RIGHT_DCLICK,
@@ -343,7 +341,7 @@ namespace FR {
     //Update this as needed - FRTK GUI ENUM
     typedef enum WIDGTYPE {
         FRTK_WIDGET,
-        //glfw windows (real glfw) 
+        //glfw windows (real glfw)
         FRTK_BASEWIN,   // SHOULD BE Subclassed
         FRTK_WINDOW ,   //WINDOWS
         FRTK_GLFW_RIGT_CLICK_WIN,
@@ -482,8 +480,8 @@ namespace FR {
         float opacity;
     } iconImageSize_t;
 
-    extern float mouseClickCircleRadious;
-    
+    extern float mouseClickCircleRadius;
+
 
 
 } //FR

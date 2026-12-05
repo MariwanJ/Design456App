@@ -436,11 +436,11 @@ namespace FR {
         std::shared_ptr<std::vector<unsigned int>> ind = std::make_shared<std::vector<unsigned int>>();
         //Temporary code .. make a line from (0x0x0) to (100,100,100)
 
-        MyMesh mesh;
+        MyMesh_t mesh;
 
-        auto v0 = mesh.add_vertex(MyMesh::Point(10.0f, 10.0f, 0.0f));
-        auto v1 = mesh.add_vertex(MyMesh::Point(100.0f, 100.0f, 0.0f));
-        auto v2 = mesh.add_vertex(MyMesh::Point(100.0f, 100.001f, 0.0f));
+        auto v0 = mesh.add_vertex(MyMesh_t::Point(10.0f, 10.0f, 0.0f));
+        auto v1 = mesh.add_vertex(MyMesh_t::Point(100.0f, 100.0f, 0.0f));
+        auto v2 = mesh.add_vertex(MyMesh_t::Point(100.0f, 100.001f, 0.0f));
         // Create face
         mesh.add_face( v0, v1, v2 );
 
@@ -453,14 +453,14 @@ namespace FR {
         std::shared_ptr<std::vector<float>> vert2 = std::make_shared<std::vector<float>>();
         std::shared_ptr<std::vector<unsigned int>> ind2 = std::make_shared<std::vector<unsigned int>>();
 
-        MyMesh mesh1;
+        MyMesh_t mesh1;
 
-        auto vv0 = mesh1.add_vertex(MyMesh::Point(-10.0f, -10.0f, 0.0f));
-        auto vv1 = mesh1.add_vertex(MyMesh::Point(-30.0f, -10.0f, 0.0f));
-        auto vv2 = mesh1.add_vertex(MyMesh::Point(-30.0f, -30.0f, 0.0f));
-        auto vv3 = mesh1.add_vertex(MyMesh::Point(-10.0f, -30.0f, 0.0f));
+        auto vv0 = mesh1.add_vertex(MyMesh_t::Point(-10.0f, -10.0f, 0.0f));
+        auto vv1 = mesh1.add_vertex(MyMesh_t::Point(-30.0f, -10.0f, 0.0f));
+        auto vv2 = mesh1.add_vertex(MyMesh_t::Point(-30.0f, -30.0f, 0.0f));
+        auto vv3 = mesh1.add_vertex(MyMesh_t::Point(-10.0f, -30.0f, 0.0f));
 
-        std::vector<MyMesh::VertexHandle> face;
+        std::vector<MyMesh_t::VertexHandle> face;
         face.push_back(vv0);
         face.push_back(vv1);
         face.push_back(vv2);

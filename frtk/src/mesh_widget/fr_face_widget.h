@@ -9,7 +9,7 @@ namespace FR {
     class FRTK_API Fr_Face_Widget : public Fr_Widget {
     public:
         Fr_Face_Widget( std::string label = "");
-        Fr_Face_Widget(const MyMesh& mesh, std::string label="");
+        Fr_Face_Widget(const MyMesh_t& mesh, std::string label="");
         virtual ~Fr_Face_Widget();
         virtual void draw();
         virtual void redraw() override;

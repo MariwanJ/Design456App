@@ -740,7 +740,7 @@ namespace FR {
                 result = -1; //no selection, all cleared
             }
             else {
-                MyMesh& mesh = m_world.at(IndexOfclosestItem).Sceneitem->m_mesh;
+                MyMesh_t& mesh = m_world.at(IndexOfclosestItem).Sceneitem->m_mesh;
                 if (!ek.ctrlDown) {
                     for (size_t i = 0; i < m_world.size(); ++i) {
                         m_world.at(i).Sceneitem->m_mesh.clearAllSelections(); //Deselect all objects

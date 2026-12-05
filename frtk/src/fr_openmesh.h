@@ -27,20 +27,24 @@
 #ifndef FR_OPENMESH_H
 #define FR_OPENMESH_H
 
+
+
 #include <OpenMesh/Core/Mesh/PolyMesh_ArrayKernelT.hh>
 #include <OpenMesh/Core/IO/MeshIO.hh>
 #include <OpenMesh/Core/Utils/PropertyManager.hh>
+#include <fr_surface_region.h>
 
 namespace FR {
     typedef OpenMesh::MeshHandle MeshHandle;
     typedef OpenMesh::FaceHandle FaceHandle;
     typedef OpenMesh::EdgeHandle EdgeHandle;
     typedef OpenMesh::VertexHandle VertexHandle;
-    
-    typedef enum MeshType {
+
+    enum class MeshType {
         REAL_MESH,
         FAKE_MESH
-    }MeshType;
+    };
+
     class FrOpenMesh : public OpenMesh::PolyMesh_ArrayKernelT<>
     {
     public:
@@ -52,13 +56,16 @@ namespace FR {
         OpenMesh::HPropHandleT<bool> h_selected;
 
         OpenMesh::MPropHandleT<bool> m_fake;
-        OpenMesh::VPropHandleT<bool> v_fake;  
-        OpenMesh::EPropHandleT<bool> e_fake;  
-        OpenMesh::FPropHandleT<bool> f_fake;  
+        OpenMesh::VPropHandleT<bool> v_fake;
+        OpenMesh::EPropHandleT<bool> e_fake;
+        OpenMesh::FPropHandleT<bool> f_fake;
 
-        
+        //Region ID
+        OpenMesh::FPropHandleT<int> f_region;
+
         MeshType m_meshType;
         FrOpenMesh(MeshType type = MeshType::REAL_MESH);
+        bool isFaceInRegion(FaceHandle face, int regionID) const;
         ~FrOpenMesh();
 
         // Mesh
@@ -96,11 +103,18 @@ namespace FR {
         bool isFake() const;
         void isFake(bool val);
 
+        bool areCoplanar(const FrOpenMesh& mesh,
+                         FrOpenMesh::FaceHandle f0,
+                         FrOpenMesh::FaceHandle f1,
+                         double normalTolerance = 1e-6,
+                         double distanceTolerance = 1e-5);
+
     private:
         size_t m_has_face_sel;
         size_t m_has_edge_sel;
         size_t m_has_vert_sel;
-        
+
     };
+    using MyMesh_t = FrOpenMesh;
 }
 #endif //#define FR_OPENMESH_H

@@ -25,3 +25,8 @@
 //  Modified to use with this project by :
 //  Author :Mariwan Jalal    mariwan.jalal@gmail.com
 //
+
+#include <halfedge/fr_mesh_tools.h>
+namespace FR {
+
+}

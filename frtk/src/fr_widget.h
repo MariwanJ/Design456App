@@ -112,7 +112,7 @@ namespace FR {
         // Default constructor is disallowed
         Fr_Widget() = delete;
         Fr_Widget(std::string label="");
-        Fr_Widget(const MyMesh& mesh, std::string label="");
+        Fr_Widget(const MyMesh_t& mesh, std::string label="");
 
         //TODO: Should this be public??
         virtual void init(void); //We need this if the widget is created (sub-classed) without vertices, like in reading files.
@@ -281,7 +281,7 @@ namespace FR {
         std::shared_ptr<cBoundBox3D> m_boundBox;
 
         // OpenMesh Mesh. keep the whole structure of the mesh system
-        MyMesh m_mesh;
+        MyMesh_t m_mesh;
 
         //Used to find out if the current object inside m_world is 2d or 3d or skippable object as (axis, light ..etc)
         inline bool is2Dobj()

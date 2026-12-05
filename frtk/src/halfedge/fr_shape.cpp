@@ -32,12 +32,6 @@
 #include <fr_window.h>
 
 namespace FR {
-    static const glm::mat4 kShadowMapBiasMatrix(
-        0.5, 0.0, 0.0, 0.0,
-        0.0, 0.5, 0.0, 0.0,
-        0.0, 0.0, 0.5, 0.0,
-        0.5, 0.5, 0.5, 1.0);
-
     Fr_Shape::Fr_Shape(const std::string& fpath, glm::vec4 color, float silhouette) :Fr_Widget("Shape"),
         linktoMainWindow(NULL), normalized_(false)
     {
@@ -115,7 +109,7 @@ namespace FR {
     }
 
     void Fr_Shape::draw() {
-        
+
         glCheckFunc(glBindVertexArray(m_vao));
         glCheckFunc(glDrawElements(GL_TRIANGLES, m_indices->size(), GL_UNSIGNED_INT, 0));
         glCheckFunc(glBindVertexArray(0));
@@ -248,15 +242,15 @@ namespace FR {
 
     /*
         Hints : how to extract indices from openmesh
-        typedef OpenMesh::PolyMesh_ArrayKernelT<> MyMesh;
+        typedef OpenMesh::PolyMesh_ArrayKernelT<> MyMesh_t;
 
         int main() {
-            MyMesh mesh;
+            MyMesh_t mesh;
 
             // Add vertices to the mesh
-            MyMesh::VertexHandle v1 = mesh.add_vertex(MyMesh::Point(0.0, 0.0, 0.0));
-            MyMesh::VertexHandle v2 = mesh.add_vertex(MyMesh::Point(1.0, 0.0, 0.0));
-            MyMesh::VertexHandle v3 = mesh.add_vertex(MyMesh::Point(0.0, 1.0, 0.0));
+            MyMesh_t::VertexHandle v1 = mesh.add_vertex(MyMesh_t::Point(0.0, 0.0, 0.0));
+            MyMesh_t::VertexHandle v2 = mesh.add_vertex(MyMesh_t::Point(1.0, 0.0, 0.0));
+            MyMesh_t::VertexHandle v3 = mesh.add_vertex(MyMesh_t::Point(0.0, 1.0, 0.0));
 
             // Create a face
             mesh.add_face(v1, v2, v3);
@@ -306,7 +300,7 @@ namespace FR {
         case  FR_LEFT_PUSH: {
             ray_t ray = win->activeScene->getRayValue();
             return 0;
-        } 
+        }
 
         case FR_KEYBOARD: {
         } break;

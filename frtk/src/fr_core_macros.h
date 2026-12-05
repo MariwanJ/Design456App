@@ -24,8 +24,8 @@
 //
 //  Author :Mariwan Jalal    mariwan.jalal@gmail.com
 //
-#ifndef FR_COMMON_H
-#define FR_COMMAN_H
+#ifndef FR_CORE_MACROS_H
+#define FR_CORE_MACROS_H
 #include <frtk.h>
 
 namespace FR {

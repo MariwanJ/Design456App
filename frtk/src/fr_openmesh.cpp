@@ -27,7 +27,7 @@
 #include <fr_openmesh.h>
 
 namespace FR {
-    FrOpenMesh::FrOpenMesh(MeshType type) : m_has_vert_sel(0), m_has_edge_sel(0), m_has_face_sel(0) , m_meshType(type)
+    FrOpenMesh::FrOpenMesh(MeshType type) : m_has_vert_sel(0), m_has_edge_sel(0), m_has_face_sel(0), m_meshType(type)
     {
         add_property(mesh_selected, "mesh:selected");
         add_property(v_selected, "vertex:selected");
@@ -41,11 +41,29 @@ namespace FR {
         add_property(e_fake, "e_fake");
         add_property(f_fake, "f_fake");
 
+        //Region ID
+        add_property(f_region, "f_region");
+
         // Initialize mesh-level fake flag
         property(m_fake) = false;
 
         property(mesh_selected) = false;
+        //initialize the region to be -1 which means no faces
+        for (auto fh : faces())
+        {
+            property(f_region, fh) = -1;
+        }
+
     }
+
+    bool FrOpenMesh::isFaceInRegion(FaceHandle face, int regionID) const
+    {
+        if (!face.is_valid() || !is_valid_handle(face))
+            return false;
+
+        return property(f_region, face) == regionID;
+    }
+
 
     void FrOpenMesh::initializeFakeFlags() {
         property(m_fake) = false;
@@ -62,12 +80,66 @@ namespace FR {
         remove_property(f_selected);
         remove_property(h_selected);
 
-        
         remove_property(m_fake);
         remove_property(v_fake);
         remove_property(e_fake);
         remove_property(f_fake);
+    }
+#include <cmath>
+#include <limits>
 
+    bool FR::FrOpenMesh::areCoplanar(  const FrOpenMesh& mesh,
+                                        FrOpenMesh::FaceHandle f0,
+                                        FrOpenMesh::FaceHandle f1,
+                                        double normalTolerance,
+                                        double distanceTolerance)
+    {
+        using Point = FrOpenMesh::Point;
+        using Vector = Point;
+        // This implementation is for triangular faces.
+        auto vertices0 = mesh.fv_range(f0);
+        auto vertices1 = mesh.fv_range(f1);
+        Point p[3];
+        int count = 0;
+        for (auto vh : vertices0) {
+            if (count >= 3)
+                return false;
+            p[count++] = mesh.point(vh);
+        }
+        if (count != 3)
+            return false;
+        Point q[3];
+        count = 0;
+        for (auto vh : vertices1) {
+            if (count >= 3)
+                return false;
+            q[count++] = mesh.point(vh);
+        }
+        if (count != 3)
+            return false;
+        // Calculate the first triangle's normal.
+        Vector n0 = OpenMesh::cross(p[1] - p[0], p[2] - p[0]);
+        Vector n1 = OpenMesh::cross(q[1] - q[0], q[2] - q[0]);
+        const double len0 = std::sqrt(n0.sqrnorm());
+        const double len1 = std::sqrt(n1.sqrnorm());
+        // Reject degenerate triangles.
+        if (len0 <= std::numeric_limits<double>::epsilon() ||
+            len1 <= std::numeric_limits<double>::epsilon())
+            return false;
+        n0 /= len0;
+        n1 /= len1;
+        // Check parallel normals, allowing opposite winding.
+        const double alignment = std::abs(static_cast<double>(n0 | n1));
+        if (1.0 - alignment > normalTolerance)
+            return false;
+
+        // Check all vertices of triangle 1 against triangle 0's plane.
+        for (const Point& vertex : q) {
+            const double distance =std::abs(static_cast<double>(n0 | (vertex - p[0])));
+            if (distance > distanceTolerance)
+                return false;
+        }
+        return true;
     }
 
     void FrOpenMesh::selectMesh(bool s)
@@ -182,13 +254,13 @@ namespace FR {
         m_has_face_sel = m_has_edge_sel = m_has_vert_sel = 0;
     }
 
-    bool FrOpenMesh::isFake() const { 
-        return m_meshType == MeshType::FAKE_MESH; 
+    bool FrOpenMesh::isFake() const {
+        return m_meshType == MeshType::FAKE_MESH;
     }
     void FrOpenMesh::isFake(bool val) {
         if (val)
-            m_meshType == MeshType::FAKE_MESH;
+            m_meshType = MeshType::FAKE_MESH;
         else
-            m_meshType == MeshType::REAL_MESH;
+            m_meshType = MeshType::REAL_MESH;
     }
 }
