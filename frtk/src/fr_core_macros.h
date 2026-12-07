@@ -79,8 +79,9 @@ namespace FR {
 #define glCheckFunc(x) x
 #endif
 
-#define setBIT(x) (1 << x)
-#define clearBIT(x) (0 << x)
+#define setBIT(x)          (1u << (x))
+#define clearBIT(value, x) ((value) & ~(1u << (x)))
+
 #define APPLY_OPACITY(c, alpha) ((c.a *= (alpha), c.a = (c.a < 0.0f ? 0.0f : (c.a > 1.0f ? 1.0f : c.a)), c.r), (c.g), (c.b), (c.a))
 
     class FRTK_API NotImplementedException : public std::logic_error
