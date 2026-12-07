@@ -58,6 +58,7 @@ namespace FR {
     }
     void Fr_Window::framebuffer_size_callback(GLFWwindow* window, int width, int height)
     {
+        (void*)window;
         if (spWindow == nullptr)
             return;
         Fr_Window* pwin = spWindow.get();

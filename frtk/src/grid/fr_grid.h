@@ -46,47 +46,46 @@ namespace FR {
          *
          */
         Fr_Grid();
-        Fr_Grid(const Fr_Grid& other)
-            : Fr_Widget(other), m_sections(other.m_sections), m_gridWidth(other.m_gridWidth),
-            scale_(other.scale_), centerPos_(other.centerPos_),
-            gridRotation_(other.gridRotation_), gridColor_(other.gridColor_)
-        {
-            // Check if other is not null
-            if (other.gridShader) {
-                // Copy the shared pointer
-                gridShader = std::make_shared<Fr_GridShader>(*other.gridShader);
-            }
-            else {
-                gridShader = nullptr; 
-            }
-        }
+        //Fr_Grid(const Fr_Grid& other) : Fr_Widget(other),
+        //    m_sections(other.m_sections), m_gridWidth(other.m_gridWidth),
+        //    scale_(other.scale_), centerPos_(other.centerPos_),
+        //    gridRotation_(other.gridRotation_), gridColor_(other.gridColor_)
+        //{
+        //     Check if other is not null
+        //    if (other.gridShader) {
+        //         Copy the shared pointer
+        //        gridShader = std::make_shared<Fr_GridShader>(*other.gridShader);
+        //    }
+        //    else {
+        //        gridShader = nullptr;
+        //    }
+        //}
 
-        Fr_Grid& operator=(const Fr_Grid& other)
-        {
-            if (this != &other) 
-            {
-                Fr_Widget::operator=(other);
-                m_sections = other.m_sections;
-                m_gridWidth = other.m_gridWidth;
-                scale_ = other.scale_;
-                centerPos_ = other.centerPos_;
-                gridRotation_ = other.gridRotation_;
-                gridColor_ = other.gridColor_;
-                gridShader = (other.gridShader != nullptr) ? std::make_shared<Fr_GridShader>(*other.gridShader) : nullptr;
-            }
-            return *this;
-        }
-        Fr_Grid(Fr_Grid&& other) noexcept
-            : Fr_Widget(std::move(other)), m_sections(std::exchange(other.m_sections, 0)),
-            m_gridWidth(std::exchange(other.m_gridWidth, 0)),
-            scale_(std::move(other.scale_)),
-            centerPos_(std::move(other.centerPos_)),
-            gridRotation_(std::move(other.gridRotation_)),
-            gridColor_(std::move(other.gridColor_)),
-            gridShader(std::move(other.gridShader))
-        {
-            other.gridShader = nullptr;
-        }
+        //Fr_Grid& operator=(const Fr_Grid& other)
+        //{
+        //    if (this != &other)
+        //    {
+        //        Fr_Widget::operator=(other);
+        //        m_sections = other.m_sections;
+        //        m_gridWidth = other.m_gridWidth;
+        //        scale_ = other.scale_;
+        //        centerPos_ = other.centerPos_;
+        //        gridRotation_ = other.gridRotation_;
+        //        gridColor_ = other.gridColor_;
+        //        gridShader = (other.gridShader != nullptr) ? std::make_shared<Fr_GridShader>(*other.gridShader) : nullptr;
+        //    }
+        //    return *this;
+        //}
+        //Fr_Grid(Fr_Grid&& other) noexcept : Fr_Widget(std::move(other)), m_sections(std::exchange(other.m_sections, 0)),
+        //    m_gridWidth(std::exchange(other.m_gridWidth, 0)),
+        //    scale_(std::move(other.scale_)),
+        //    centerPos_(std::move(other.centerPos_)),
+        //    gridRotation_(std::move(other.gridRotation_)),
+        //    gridColor_(std::move(other.gridColor_)),
+        //    gridShader(std::move(other.gridShader))
+        //{
+        //    other.gridShader = nullptr;
+        //}
 
         void setGridParam(unsigned int sections = 100, unsigned int gridWidth = 10, glm::vec3 pos = glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3 scale = glm::vec3(0.0f, 0.0f, 0.0f));
         /**

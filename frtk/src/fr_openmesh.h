@@ -27,94 +27,371 @@
 #ifndef FR_OPENMESH_H
 #define FR_OPENMESH_H
 
+#include <cstddef>
+#include <cstdint>
+#include <string>
+#include <vector>
 
-
+#include <frtk.h>
 #include <OpenMesh/Core/Mesh/PolyMesh_ArrayKernelT.hh>
 #include <OpenMesh/Core/IO/MeshIO.hh>
-#include <OpenMesh/Core/Utils/PropertyManager.hh>
-#include <fr_surface_region.h>
 
-namespace FR {
-    typedef OpenMesh::MeshHandle MeshHandle;
-    typedef OpenMesh::FaceHandle FaceHandle;
-    typedef OpenMesh::EdgeHandle EdgeHandle;
-    typedef OpenMesh::VertexHandle VertexHandle;
+namespace FR
+{
+    // ------------------------------------------------------------
+    // OpenMesh handle aliases
+    // ------------------------------------------------------------
 
-    enum class MeshType {
+    using MeshHandle = OpenMesh::MeshHandle;
+    using FaceHandle = OpenMesh::FaceHandle;
+    using EdgeHandle = OpenMesh::EdgeHandle;
+    using VertexHandle = OpenMesh::VertexHandle;
+    using HalfedgeHandle = OpenMesh::HalfedgeHandle;
+
+    // ------------------------------------------------------------
+    // Mesh type
+    // ------------------------------------------------------------
+
+    enum class MeshType
+    {
         REAL_MESH,
         FAKE_MESH
     };
 
+    // ------------------------------------------------------------
+    // Region (must be complete before FrOpenMesh)
+    // ------------------------------------------------------------
+
+    class Fr_Region
+    {
+    public:
+        Fr_Region(int id, const std::string& name);
+        int getId() const;
+
+        const std::string& getName() const;
+
+        void setName(const std::string& name);
+
+        void addFace(FaceHandle face);
+        void removeFace(FaceHandle face);
+
+        bool containsFace(FaceHandle face) const;
+
+        const std::vector<FaceHandle>& getFaces() const;
+
+    private:
+        int m_id;
+        std::string m_name;
+
+        std::vector<FaceHandle> m_faces;
+    };
+
+    // ------------------------------------------------------------
+    // Region Manager
+    // ------------------------------------------------------------
+
+    class Fr_RegionManager
+    {
+    public:
+        Fr_Region& createRegion(const std::string& name);
+        bool removeRegion(int id);
+
+        Fr_Region* getRegion(int id);
+        const Fr_Region* getRegion(int id) const;
+
+        const std::vector<Fr_Region>& getRegions() const;
+
+    private:
+        std::vector<Fr_Region> m_regions;
+        int m_nextId = 0;
+    };
+
+    // ------------------------------------------------------------
+    // FrOpenMesh
+    //
+    // Application-level OpenMesh wrapper.
+    //
+    // Responsibilities:
+    // - Mesh topology
+    // - Mesh geometry
+    // - Element selection
+    // - Face region assignment
+    // - Mesh properties
+    // - Topology queries
+    //
+    // Rendering and modeling operations are separate.
+    // ------------------------------------------------------------
+
     class FrOpenMesh : public OpenMesh::PolyMesh_ArrayKernelT<>
     {
     public:
-        // Property handles
+
+        using BaseMesh = OpenMesh::PolyMesh_ArrayKernelT<>;
+
+        // --------------------------------------------------------
+        // Constructor / Destructor / Copy
+        // --------------------------------------------------------
+
+        explicit FrOpenMesh(
+            MeshType type = MeshType::REAL_MESH
+        );
+
+        ~FrOpenMesh();
+
+        FrOpenMesh(const FrOpenMesh&) = default;
+        FrOpenMesh& operator=(const FrOpenMesh&) = default;
+
+        // --------------------------------------------------------
+        // Region management
+        // --------------------------------------------------------
+
+        Fr_Region& createRegion(const std::string& name);
+        Fr_Region* getRegion(int id);
+        bool removeRegion(int id);
+
+        const std::vector<Fr_Region>& getRegions() const;
+
+        // --------------------------------------------------------
+        // Properties
+        // --------------------------------------------------------
+
         OpenMesh::MPropHandleT<bool> mesh_selected;
+
         OpenMesh::VPropHandleT<bool> v_selected;
         OpenMesh::EPropHandleT<bool> e_selected;
         OpenMesh::FPropHandleT<bool> f_selected;
         OpenMesh::HPropHandleT<bool> h_selected;
 
-        OpenMesh::MPropHandleT<bool> m_fake;
         OpenMesh::VPropHandleT<bool> v_fake;
         OpenMesh::EPropHandleT<bool> e_fake;
         OpenMesh::FPropHandleT<bool> f_fake;
+        OpenMesh::MPropHandleT<bool> m_fake;
 
-        //Region ID
+        // Face-to-region assignment.
+        // -1 means no region.
         OpenMesh::FPropHandleT<int> f_region;
 
-        MeshType m_meshType;
-        FrOpenMesh(MeshType type = MeshType::REAL_MESH);
-        bool isFaceInRegion(FaceHandle face, int regionID) const;
-        ~FrOpenMesh();
+        // --------------------------------------------------------
+        // Mesh state
+        // --------------------------------------------------------
 
-        // Mesh
-        void selectMesh(bool s);
-        void toggleMeshSelection();
-        bool isMeshSelected() const;
-
-        // Vertex
-        void selectVertex(VertexHandle v, bool s);
-        void toggleVertexSelection(VertexHandle v);
-        bool isVertexSelected(VertexHandle v) const;
-
-        // Edge
-        void selectEdge(EdgeHandle e, bool s);
-        void toggleEdgeSelection(EdgeHandle e);
-        bool isEdgeSelected(EdgeHandle e) const;
-
-        // Face
-        void selectFace(FaceHandle f, bool s);
-        void toggleFaceSelection(FaceHandle f);
-        bool isFaceSelected(FaceHandle f) const;
-
-        // Halfedge
-        void selectHalfedge(HalfedgeHandle h, bool s);
-        void toggleHalfeedgeSelection(HalfedgeHandle h);
-        bool isHalfedgeSelected(HalfedgeHandle h) const;
-
-        size_t has_vert_sel();
-        size_t has_edge_sel();
-        size_t has_face_sel();
-
-        void clearAllSelections();
-        void initializeFakeFlags();
+        MeshType meshType() const;
 
         bool isFake() const;
-        void isFake(bool val);
+        void setFake(bool value);
 
-        bool areCoplanar(const FrOpenMesh& mesh,
-                         FrOpenMesh::FaceHandle f0,
-                         FrOpenMesh::FaceHandle f1,
-                         double normalTolerance = 1e-6,
-                         double distanceTolerance = 1e-5);
+        // Compatibility with previous API.
+        void isFake(bool value);
+
+        // --------------------------------------------------------
+        // Property initialization
+        // --------------------------------------------------------
+
+        void initializeProperties();
+        void initializeFakeFlags();
+
+        void initializeVertex(VertexHandle v);
+        void initializeEdge(EdgeHandle e);
+        void initializeFace(FaceHandle f);
+
+        // --------------------------------------------------------
+        // Mesh selection
+        // --------------------------------------------------------
+
+        void selectMesh(bool selected);
+        void toggleMeshSelection();
+
+        bool isMeshSelected() const;
+
+        // --------------------------------------------------------
+        // Vertex selection
+        // --------------------------------------------------------
+
+        void selectVertex(VertexHandle v, bool selected);
+        void toggleVertexSelection(VertexHandle v);
+
+        bool isVertexSelected(VertexHandle v) const;
+
+        // --------------------------------------------------------
+        // Edge selection
+        // --------------------------------------------------------
+
+        void selectEdge(EdgeHandle e, bool selected);
+        void toggleEdgeSelection(EdgeHandle e);
+
+        bool isEdgeSelected(EdgeHandle e) const;
+
+        // --------------------------------------------------------
+        // Face selection
+        // --------------------------------------------------------
+
+        void selectFace(FaceHandle f, bool selected);
+        void toggleFaceSelection(FaceHandle f);
+
+        bool isFaceSelected(FaceHandle f) const;
+
+        // --------------------------------------------------------
+        // Halfedge selection
+        // --------------------------------------------------------
+
+        void selectHalfedge(HalfedgeHandle h, bool selected);
+        void toggleHalfedgeSelection(HalfedgeHandle h);
+
+        bool isHalfedgeSelected(HalfedgeHandle h) const;
+
+        // Compatibility with previous spelling.
+        void toggleHalfeedgeSelection(HalfedgeHandle h);
+
+        // --------------------------------------------------------
+        // Selection information
+        // --------------------------------------------------------
+
+        size_t selectedVertexCount() const;
+        size_t selectedEdgeCount() const;
+        size_t selectedFaceCount() const;
+
+        // Compatibility with previous API.
+        size_t has_vert_sel() const;
+        size_t has_edge_sel() const;
+        size_t has_face_sel() const;
+
+        void clearAllSelections();
+
+        // --------------------------------------------------------
+        // Region assignment
+        // --------------------------------------------------------
+
+        void setFaceRegion(FaceHandle face, int regionID);
+
+        int getFaceRegion(FaceHandle face) const;
+
+        bool isFaceInRegion(
+            FaceHandle face,
+            int regionID
+        ) const;
+
+        // --------------------------------------------------------
+        // Topology queries
+        // --------------------------------------------------------
+
+        bool isBoundaryEdge(EdgeHandle edge) const;
+
+        bool isBoundaryVertex(VertexHandle vertex) const;
+
+        bool isBoundaryHalfedge(HalfedgeHandle halfedge) const;
+
+        size_t vertexValence(VertexHandle vertex) const;
+
+        std::vector<FaceHandle> adjacentFaces(FaceHandle face) const;
+
+        std::vector<EdgeHandle> adjacentEdges(FaceHandle face) const;
+
+        std::vector<VertexHandle> adjacentVertices(FaceHandle face) const;
+
+        bool isManifold() const;
+
+        bool validateMesh() const;
+
+        // --------------------------------------------------------
+        // Geometry
+        // --------------------------------------------------------
+
+        Point faceCenter(FaceHandle face) const;
+
+        Normal faceNormal(FaceHandle face) const;
+
+        double faceArea(FaceHandle face) const;
+
+        void updateFaceNormals();
+
+        void updateVertexNormals();
+
+        void updateGeometry();
+
+        // --------------------------------------------------------
+        // Geometric tests
+        // --------------------------------------------------------
+
+        bool areFacesCoplanar(
+            FaceHandle f0,
+            FaceHandle f1,
+            double normalTolerance = 1e-6,
+            double distanceTolerance = 1e-5
+        ) const;
+
+        // Compatibility with previous API.
+        bool areCoplanar(
+            const FrOpenMesh& mesh,
+            FaceHandle f0,
+            FaceHandle f1,
+            double normalTolerance = 1e-6,
+            double distanceTolerance = 1e-5
+        ) const;
+
+        // --------------------------------------------------------
+        // Version tracking
+        // --------------------------------------------------------
+
+        uint64_t topologyVersion() const;
+
+        uint64_t geometryVersion() const;
+
+        uint64_t selectionVersion() const;
+
+        void markTopologyChanged();
+
+        void markGeometryChanged();
+
+        void markSelectionChanged();
 
     private:
-        size_t m_has_face_sel;
-        size_t m_has_edge_sel;
-        size_t m_has_vert_sel;
 
+        // --------------------------------------------------------
+        // Internal state
+        // --------------------------------------------------------
+
+        MeshType m_meshType;
+
+        size_t m_selectedVertexCount = 0;
+        size_t m_selectedEdgeCount = 0;
+        size_t m_selectedFaceCount = 0;
+
+        uint64_t m_topologyVersion = 0;
+        uint64_t m_geometryVersion = 0;
+        uint64_t m_selectionVersion = 0;
+
+        // --------------------------------------------------------
+        // Internal validation
+        // --------------------------------------------------------
+
+        bool validVertex(VertexHandle v) const;
+
+        bool validEdge(EdgeHandle e) const;
+
+        bool validFace(FaceHandle f) const;
+
+        bool validHalfedge(HalfedgeHandle h) const;
+
+        // --------------------------------------------------------
+        // Property management
+        // --------------------------------------------------------
+
+        void addProperties();
+
+        void removeProperties();
+
+        // All logical regions belonging to this mesh
+        std::vector<Fr_Region> m_regions;
+
+        int m_nextRegionId = 0;
     };
+
+    // ------------------------------------------------------------
+    // Application alias
+    // ------------------------------------------------------------
+
     using MyMesh_t = FrOpenMesh;
-}
-#endif //#define FR_OPENMESH_H
+
+} // namespace FR
+
+#endif // FR_OPENMESH_H

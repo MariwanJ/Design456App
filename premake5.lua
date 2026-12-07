@@ -3,6 +3,7 @@ workspace "Design456App"
     architecture "x64"
     startproject "Design456App"
 	multiprocessorcompile "on"
+	staticruntime "on"
     
 
     configurations
