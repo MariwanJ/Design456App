@@ -2,19 +2,19 @@ project "tinyfiledialogs"
     language "C"
     kind "StaticLib"
 	staticruntime "on"
-	 
+
 	targetdir ("../../../bin/")
     objdir ("../../../bin_obj/")
-    
 
-    files { 
+
+    files {
 	"src/*.c",
         "src/*.h",
 	}
-	includedirs { 
+	includedirs {
 	"src",
 	}
-	
+
     filter "system:linux"
         pic "On"
         staticruntime "On"
@@ -32,11 +32,11 @@ project "tinyfiledialogs"
          "-fexec-charset=UTF-8"
       }
 
- 
+
     filter {}
     filter "system:windows"
         systemversion "latest"
-        buildoptions { "/W4", "/utf-8" }
+        buildoptions { "/W3", "/utf-8" }
 
         filter "configurations:Debug"
             runtime "Debug"

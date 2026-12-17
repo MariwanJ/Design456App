@@ -78,7 +78,7 @@ project "Design456App"
         }
 
         buildoptions {
-            "/W4",
+            "/W3",
             "/utf-8"
         }
 

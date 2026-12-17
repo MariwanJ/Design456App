@@ -15,31 +15,15 @@
 #include <chrono>
 #include <algorithm>
 #include <fstream>
-
 #include <thread>
-
 #include "Fr_Log.h"
-#include <algorithm>
-#include <chrono>
-#include <fstream>
-#include <iomanip>
-#include <string>
-#include <thread>
 #include <mutex>
 #include <sstream>
-
-namespace FR {
-#pragma once
-#include <chrono>
-#include <fstream>
 #include <iomanip>
-#include <mutex>
-#include <sstream>
-#include <string>
-#include <thread>
 #include <unordered_map>
 #include <iostream>
 
+namespace FR {
     // Floating-point microseconds for high-precision timestamps
     using FloatingPointMicroseconds = std::chrono::duration<double, std::micro>;
 
@@ -122,8 +106,7 @@ namespace FR {
     private:
         Instrumentor()
             : m_CurrentSession(nullptr), m_ProfileCount(0)
-        {
-        }
+        {}
 
         ~Instrumentor()
         {
@@ -194,7 +177,6 @@ namespace FR {
     };
 
     namespace InstrumentorUtils {
-
         template <size_t N>
         struct ChangeResult
         {
@@ -224,49 +206,47 @@ namespace FR {
             result.Data[dstIndex] = '\0'; // null terminate
             return result;
         }
-
     } // namespace InstrumentorUtils
 
     // Usage macros (optional, for convenience)
 #define PROFILE_SCOPE(name) InstrumentationTimer timer##__LINE__(name)
 #define PROFILE_FUNCTION() PROFILE_SCOPE(__FUNCTION__)
 
-
     //Activate - Or deactivate using FR_PROFILE macro
-    #define FR_PROFILE 1
-    #if FR_PROFILE
-        // Resolve which function signature macro will be used. Note that this only
-        // is resolved when the (pre)compiler starts, so the syntax highlighting
-        // could mark the wrong one in your editor!
-    #if defined(__GNUC__) || (defined(__MWERKS__) && (__MWERKS__ >= 0x3000)) || (defined(__ICC) && (__ICC >= 600)) || defined(__ghs__)
-    #define FR_FUNC_SIG __PRETTY_FUNCTION__
-    #elif defined(__DMC__) && (__DMC__ >= 0x810)
-    #define FR_FUNC_SIG __PRETTY_FUNCTION__
-    #elif (defined(__FUNCSIG__) || (_MSC_VER))
-    #define FR_FUNC_SIG __FUNCSIG__
-    #elif (defined(__INTEL_COMPILER) && (__INTEL_COMPILER >= 600)) || (defined(__IBMCPP__) && (__IBMCPP__ >= 500))
-    #define FR_FUNC_SIG __FUNCTION__
-    #elif defined(__BORLANDC__) && (__BORLANDC__ >= 0x550)
-    #define FR_FUNC_SIG __FUNC__
-    #elif defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 199901)
-    #define FR_FUNC_SIG __func__
-    #elif defined(__cplusplus) && (__cplusplus >= 201103)
-    #define FR_FUNC_SIG __func__
-    #else
-    #define FR_FUNC_SIG "FR_FUNC_SIG unknown!"
-    #endif
+#define FR_PROFILE 1
+#if FR_PROFILE
+    // Resolve which function signature macro will be used. Note that this only
+    // is resolved when the (pre)compiler starts, so the syntax highlighting
+    // could mark the wrong one in your editor!
+#if defined(__GNUC__) || (defined(__MWERKS__) && (__MWERKS__ >= 0x3000)) || (defined(__ICC) && (__ICC >= 600)) || defined(__ghs__)
+#define FR_FUNC_SIG __PRETTY_FUNCTION__
+#elif defined(__DMC__) && (__DMC__ >= 0x810)
+#define FR_FUNC_SIG __PRETTY_FUNCTION__
+#elif (defined(__FUNCSIG__) || (_MSC_VER))
+#define FR_FUNC_SIG __FUNCSIG__
+#elif (defined(__INTEL_COMPILER) && (__INTEL_COMPILER >= 600)) || (defined(__IBMCPP__) && (__IBMCPP__ >= 500))
+#define FR_FUNC_SIG __FUNCTION__
+#elif defined(__BORLANDC__) && (__BORLANDC__ >= 0x550)
+#define FR_FUNC_SIG __FUNC__
+#elif defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 199901)
+#define FR_FUNC_SIG __func__
+#elif defined(__cplusplus) && (__cplusplus >= 201103)
+#define FR_FUNC_SIG __func__
+#else
+#define FR_FUNC_SIG "FR_FUNC_SIG unknown!"
+#endif
 
-    #define FR_PROFILE_BEGIN_SESSION(name, filepath) ::FR::Instrumentor::Get().BeginSession(name, filepath)
-    #define FR_PROFILE_END_SESSION() ::FR::Instrumentor::Get().EndSession()
-    #define FR_PROFILE_SCOPE_LINE2(name, line) constexpr auto fixedName##line = ::FR::InstrumentorUtils::CleanupOutputString(name, "__cdecl ");\
+#define FR_PROFILE_BEGIN_SESSION(name, filepath) ::FR::Instrumentor::Get().BeginSession(name, filepath)
+#define FR_PROFILE_END_SESSION() ::FR::Instrumentor::Get().EndSession()
+#define FR_PROFILE_SCOPE_LINE2(name, line) constexpr auto fixedName##line = ::FR::InstrumentorUtils::CleanupOutputString(name, "__cdecl ");\
 											       ::FR::InstrumentationTimer timer##line(fixedName##line.Data)
-    #define FR_PROFILE_SCOPE_LINE(name, line) FR_PROFILE_SCOPE_LINE2(name, line)
-    #define FR_PROFILE_SCOPE(name) FR_PROFILE_SCOPE_LINE(name, __LINE__)
-    #define FR_PROFILE_FUNCTION() FR_PROFILE_SCOPE(FR_FUNC_SIG)
-    #else
-    #define FR_PROFILE_BEGIN_SESSION(name, filepath)
-    #define FR_PROFILE_END_SESSION()
-    #define FR_PROFILE_SCOPE(name)
-    #define FR_PROFILE_FUNCTION()
-    #endif
+#define FR_PROFILE_SCOPE_LINE(name, line) FR_PROFILE_SCOPE_LINE2(name, line)
+#define FR_PROFILE_SCOPE(name) FR_PROFILE_SCOPE_LINE(name, __LINE__)
+#define FR_PROFILE_FUNCTION() FR_PROFILE_SCOPE(FR_FUNC_SIG)
+#else
+#define FR_PROFILE_BEGIN_SESSION(name, filepath)
+#define FR_PROFILE_END_SESSION()
+#define FR_PROFILE_SCOPE(name)
+#define FR_PROFILE_FUNCTION()
+#endif
 }

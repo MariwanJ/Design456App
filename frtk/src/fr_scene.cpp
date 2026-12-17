@@ -603,6 +603,11 @@ namespace FR {
         glm::vec3 intersectionPoint(0.0f, 0.0f, 0.0f);
         int IndexOfclosestItem = -1;
         for (size_t i = 0; i < m_world.size(); ++i) {
+            if (!m_world[i].Sceneitem) {
+                FRTK_CORE_WARN("findClosestMeshToRay: Invalid world entry at index %zu", i);
+                continue;
+            }
+
             if (m_world[i].Sceneitem->is2Dobj())
             {
                 NODETYPE type = m_world[i].Sceneitem->type();

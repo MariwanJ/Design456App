@@ -38,8 +38,8 @@ namespace FR {
             vertexHandles.push_back(vh);
         }
 
-        OpenMesh::FaceHandle fh = m_mesh.add_face(vertexHandles); 
-        //TODO : FIXME  - WHAT TO DO HERE ? 
+        OpenMesh::FaceHandle fh = m_mesh.add_face(vertexHandles);
+        //TODO : FIXME  - WHAT TO DO HERE ?
         (void)fh;
         lineWidth(1);
         init();
@@ -47,7 +47,7 @@ namespace FR {
         m_lineType = FR_CLOSED_LOOP;
     }
 
-    Fr_Face_Widget::Fr_Face_Widget(const MyMesh_t& mesh, std::string label): 
+    Fr_Face_Widget::Fr_Face_Widget(const MyMesh_t& mesh, std::string label):
         Fr_Widget(mesh, label), m_pointPicker(false)
     {
     }
@@ -90,7 +90,7 @@ namespace FR {
 
     void Fr_Face_Widget::LoadLights(std::shared_ptr<ShaderProgram> program, const std::vector<LightInfo>& lights) {
         size_t nlights = std::min(lights.size(), kMaxLights);
-        program->SetUniformInteger("nlights", nlights);
+        program->SetUniformInteger("nlights",(int) nlights);
         for (size_t i = 0; i < nlights; ++i) {
             auto uniformVarNameInObjShader = "lights[" + std::to_string(i) + "].";
             program->SetUniformVec4(uniformVarNameInObjShader + "color", lights[i].lightcolor);
@@ -170,12 +170,14 @@ namespace FR {
 
     int Fr_Face_Widget::handle(int e)
     {
+        (void)e; // todo fixme: Remove it when you write the handle funciton
+
         if (!m_active)
             return 0; //we don't use the event/we don't care
-        
+
         //TODO : FIXME !!!!
-         
-        
+
+
         //std::shared_ptr<FR::Fr_Window> win = FR::Fr_Window::getFr_Window();
         ///*  if (m_pointPicker)*/ {
         //    /*

@@ -27,11 +27,6 @@
 #ifndef FR_OPENMESH_H
 #define FR_OPENMESH_H
 
-#include <cstddef>
-#include <cstdint>
-#include <string>
-#include <vector>
-
 #include <frtk.h>
 #include <OpenMesh/Core/Mesh/PolyMesh_ArrayKernelT.hh>
 #include <OpenMesh/Core/IO/MeshIO.hh>
@@ -58,15 +53,12 @@ namespace FR
         FAKE_MESH
     };
 
-    // ------------------------------------------------------------
-    // Region (must be complete before FrOpenMesh)
-    // ------------------------------------------------------------
-
     class Fr_Region
     {
     public:
-        Fr_Region(int id, const std::string& name);
-        int getId() const;
+        Fr_Region(const std::string& name);
+
+        uint64_t getId() const;
 
         const std::string& getName() const;
 
@@ -80,24 +72,20 @@ namespace FR
         const std::vector<FaceHandle>& getFaces() const;
 
     private:
-        int m_id;
+        uint64_t m_id;
         std::string m_name;
 
         std::vector<FaceHandle> m_faces;
     };
 
-    // ------------------------------------------------------------
-    // Region Manager
-    // ------------------------------------------------------------
-
     class Fr_RegionManager
     {
     public:
         Fr_Region& createRegion(const std::string& name);
-        bool removeRegion(int id);
+        bool removeRegion(uint64_t id);
 
-        Fr_Region* getRegion(int id);
-        const Fr_Region* getRegion(int id) const;
+        Fr_Region* getRegion(uint64_t id);
+        const Fr_Region* getRegion(uint64_t id) const;
 
         const std::vector<Fr_Region>& getRegions() const;
 
@@ -146,8 +134,8 @@ namespace FR
         // --------------------------------------------------------
 
         Fr_Region& createRegion(const std::string& name);
-        Fr_Region* getRegion(int id);
-        bool removeRegion(int id);
+        Fr_Region* getRegion(uint64_t id);
+        bool removeRegion(uint64_t id);
 
         const std::vector<Fr_Region>& getRegions() const;
 
@@ -312,21 +300,12 @@ namespace FR
         // Geometric tests
         // --------------------------------------------------------
 
-        bool areFacesCoplanar(
-            FaceHandle f0,
-            FaceHandle f1,
-            double normalTolerance = 1e-6,
-            double distanceTolerance = 1e-5
-        ) const;
+        bool areFacesCoplanar(FaceHandle f0, FaceHandle f1,
+            double normalTolerance = 1e-6, double distanceTolerance = 1e-5) const;
 
         // Compatibility with previous API.
-        bool areCoplanar(
-            const FrOpenMesh& mesh,
-            FaceHandle f0,
-            FaceHandle f1,
-            double normalTolerance = 1e-6,
-            double distanceTolerance = 1e-5
-        ) const;
+        bool areCoplanar(const FrOpenMesh& mesh, FaceHandle f0,
+            FaceHandle f1,double normalTolerance = 1e-6,double distanceTolerance = 1e-5) const;
 
         // --------------------------------------------------------
         // Version tracking
@@ -391,7 +370,6 @@ namespace FR
     // ------------------------------------------------------------
 
     using MyMesh_t = FrOpenMesh;
-
 } // namespace FR
 
 #endif // FR_OPENMESH_H

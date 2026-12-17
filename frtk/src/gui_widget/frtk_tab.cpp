@@ -179,14 +179,15 @@ namespace FR {
 
     void Frtk_Tabwdg::draw_focus(BOX_TYPE t, float X, float Y, float W, float H)
     {
-        if (m_has_focus)
-            draw_box(m_vg, t, m_headDim, m_cornerRadius, FRTK_THIN_BORDER, nvgRGBAf(FR_LIGHTBLUE), glmToNVG(m_bkg_color), true);
+        if (m_has_focus){
+            draw_box(m_vg, t, { { X,Y } ,{ W,H } }, m_cornerRadius, FRTK_THIN_BORDER, nvgRGBAf(FR_LIGHTBLUE), glmToNVG(m_bkg_color), true);
+        }
     }
 
     void Frtk_Tabwdg::draw_focus(BOX_TYPE t, float X, float Y, float W, float H, glm::vec4 bkg)
     {
         if (m_has_focus)
-            draw_box(m_vg, t, m_headDim, m_cornerRadius, FRTK_THIN_BORDER, nvgRGBAf(FR_LIGHTBLUE), glmToNVG(bkg), true);
+            draw_box(m_vg, t, { { X,Y } ,{ W,H } }, m_cornerRadius, FRTK_THIN_BORDER, nvgRGBAf(FR_LIGHTBLUE), glmToNVG(bkg), true);
     }
 
     void Frtk_Tabwdg::drawLabel()
@@ -233,7 +234,7 @@ namespace FR {
     }
     int Frtk_Tabs::getIndex(std::shared_ptr < Frtk_Tabwdg> wdg) {
         std::shared_ptr<Frtk_Widget> basewdgt = std::static_pointer_cast<Frtk_Widget>(wdg);
-        for (size_t i = 0; i < m_children.size(); ++i) {
+        for (int i = 0; i < m_children.size(); ++i) {
             if (m_children[i] == basewdgt) {
                 return i;
             }
@@ -352,7 +353,7 @@ namespace FR {
 
     void Frtk_Tabs::draw_scrollH()
     {
-        NVGpaint shadowPaint, fadePaint;
+        NVGpaint fadePaint;
         float X_, Y_, W_, H_;
         X_ = m_scrollwdg.Hor.btnInc.pos.x;
         Y_ = m_scrollwdg.Hor.btnInc.pos.y;
@@ -518,7 +519,7 @@ namespace FR {
                 return 1;
             }
 
-            float savedX = mouse.activeX;
+            double savedX = mouse.activeX;
             mouse.activeX += m_viewOffs;
 
             int newIndex = -1;

@@ -41,7 +41,7 @@ project "nanovg"
     filter {}
     filter "system:windows"
         systemversion "latest"
-        buildoptions { "/W4", "/utf-8" }
+        buildoptions { "/W3", "/utf-8" }
 
         filter "configurations:Debug"
             runtime "Debug"

@@ -1,4 +1,4 @@
-﻿//
+//
 // This file is a part of the Open Source Design456App
 // MIT License
 //
@@ -29,9 +29,7 @@
 #define FR_LOG_H
 
 //#define SPDLOG_WCHAR_TO_UTF8_SUPPORT
-#define FMT_HEADER_ONLY
 #include <spdlog/spdlog.h>
-#include <spdlog/fmt/ostr.h>
 //#include <spdlog/sinks/stdout_color_sinks.h>
 #include <frtk.h>
 namespace FR {

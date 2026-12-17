@@ -34,9 +34,9 @@
 namespace FR {
 
     typedef struct  {
-        float Hpadding; 
+        float Hpadding;
         float Vpadding;
-        float itemHeight; 
+        float itemHeight;
         float halfVline;
         float hArm;
         float lineWidth;
@@ -45,7 +45,7 @@ namespace FR {
         NVGcolor bgColor;
         NVGcolor selColor;
     }treeStyle_t;
-    
+
     typedef enum {
         TREE_ITEM_CLOSED = 0,
         TREE_ITEM_OPEN = 1,
@@ -54,7 +54,7 @@ namespace FR {
 
 
     typedef enum {
-        FRTK_TREE_ITEM_NONE,   
+        FRTK_TREE_ITEM_NONE,
         FRTK_TREE_ITEM_ROOT,  // top of the tree
         FRTK_TREE_ITEM_MIDDLE,// middle of siblings
         FRTK_TREE_ITEM_TAIL,  // last of siblings
@@ -66,13 +66,13 @@ namespace FR {
     public:
         Frtk_Tree_Item(NVGcontext* vg, float X, float Y, float W, float H, std::string label = "", BOX_TYPE b = FRTK_NO_BOX);
         virtual ~Frtk_Tree_Item();
-        bool isOpen(void);
+        bool isOpen(void) const;
         void Open(bool val);
-        bool isTail();
+        bool isTail() const;
         bool isRoot() const;
         virtual bool hasChildren() override;
         virtual void itemType(treeItemtype_t type);
-        treeItemtype_t itemType();
+        treeItemtype_t itemType() const;
         virtual void clearFocusAll() override;
         virtual void addChild(std::shared_ptr<Frtk_Widget> wdg) override;
         uint64_t id;
@@ -99,7 +99,7 @@ namespace FR {
         virtual void drawNode();
         virtual void drawIconBox();
         virtual void drawBackground();
-        
+
         int getWidth();
         int getSubtreeWidth();
 

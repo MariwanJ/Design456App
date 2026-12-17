@@ -45,7 +45,7 @@ project "spdlog"
     filter {}
     filter "system:windows"
         systemversion "latest"
-        buildoptions {  "/external:W0",  "/utf-8" }
+        buildoptions {  "/external:W3",  "/utf-8" }
         
         filter "configurations:Debug"
             runtime "Debug"

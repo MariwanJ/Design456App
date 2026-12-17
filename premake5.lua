@@ -12,7 +12,6 @@ workspace "Design456App"
         "Release"
     }
 
-  
     -- Set a single output directory
     outputdir = "bin/"
     debugdir (outputdir)  -- This sets the working directory to bin/
@@ -40,8 +39,6 @@ project "Design456App"
 
     targetdir (outputdir )  -- Will output to bin
     objdir ("bin_obj/")  -- Object files also in respective folders
-    
-    
 
 --[[         files
         {
@@ -50,9 +47,10 @@ project "Design456App"
         } ]]
     --[[ 
         ***IMPORTANT!!!!***
-        Never, ever put any thing global after filters, LUA is not python and indentations doesn't tell the script anything
-        as soon as you put anything after the filter, it will be a part of that filter, taking the below line under filters,
-        will hide them and the compilation might fail depending on the filter type 
+        Never, ever put any thing global after filters, LUA is not python and indentations doesn't
+        tell the script anything as soon as you put anything after the filter, it will be a part of
+        that filter, taking the below line under filters,
+        will hide them and the compilation might fail depending on the filter type
     ]]
     includedirs
     {
@@ -79,7 +77,7 @@ project "Design456App"
         defines { "NDEBUG" }
         optimize "On"
 
-        
+
 -- Projects
 -- Include other lua scripts and group them as dependencies
 group "Dependencies"

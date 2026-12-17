@@ -48,7 +48,7 @@ namespace FR {
         cam.getCamData(data);
         ImGuizmo::SetRect(0.f, 0.f, (float)w(), (float)h());
         glm::mat4 view = cam.GetViewMatrix();
-        int viewManipulateSize = 100;
+        float viewManipulateSize = 100.0f;
 
         ImVec2 pos(x() + w() - (int)viewManipulateSize, y() + 105);
         ImVec2 size(viewManipulateSize, viewManipulateSize);
@@ -154,8 +154,11 @@ namespace FR {
             matrixScale
         );
 
-        //TODO THIS IS WRONG !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-        //TODO THIS IS WRONG !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        if (!item.Sceneitem) {
+            FRTK_CORE_WARN("ImGui manipulation on item with null Sceneitem");
+            return;
+        }
+
         item.Sceneitem->m_transform.Position(glm::vec3(matrixTranslation[0],
             matrixTranslation[1],
             matrixTranslation[2]));

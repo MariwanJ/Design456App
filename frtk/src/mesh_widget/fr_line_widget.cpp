@@ -37,7 +37,7 @@ namespace FR {
         std::vector<MyMesh_t::VertexHandle> vertexHandles;
         MyMesh_t::Point p;
         std::vector<MyMesh_t::EdgeHandle> edgeHandles;
-        
+
         size_t vertexCount = m_vertices ? m_vertices->size() / 3 : 0;
         if (vertexCount < 2) {
             throw std::runtime_error("Fr_Line_Widget requires at least 2 vertices.");
@@ -128,7 +128,7 @@ namespace FR {
 
     void Fr_Line_Widget::LoadLights(std::shared_ptr<ShaderProgram> program, const std::vector<LightInfo>& lights) {
         size_t nlights = std::min(lights.size(), kMaxLights);
-        program->SetUniformInteger("nlights", nlights);
+        program->SetUniformInteger("nlights", (int)nlights);
         for (size_t i = 0; i < nlights; ++i) {
             auto uniformVarNameInObjShader = "lights[" + std::to_string(i) + "].";
             program->SetUniformVec4(uniformVarNameInObjShader + "color", lights[i].lightcolor);
@@ -189,7 +189,7 @@ namespace FR {
 
     int Fr_Line_Widget::handle(int e)
     {
-
+        (void)e; ///TODO : FIXME remove me when you write the handle
         if (!m_active)
             return 0; //we don't use the event/we don't care
         return 0;

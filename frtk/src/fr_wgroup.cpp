@@ -27,6 +27,8 @@
 
 #include <fr_wgroup.h>
 #include <fr_scene.h>
+#include <iterator>
+
 namespace FR {
     //Consumed handle = 1 , not consumed = 0
 
@@ -47,30 +49,32 @@ namespace FR {
         draw_lbl_children();
         FRTK_CORE_ERROR("WHY DRAW?!!");     //The widget itself shouldn't need draw if we are not planning to make it visible
     }
+
     void Fr_WGroup::draw_children()
     {
-        for (auto& node : m_children) {
-            //TODO: FIXME
-            //auto dm = std::dynamic_pointer_cast<Fr_Widget>(node.Sceneitem->getPointer());
-            //dm->draw();
+        for (size_t i = 0; i < m_children.size(); ++i) {
+            // Fix FND-004: Properly draw child widgets with null check
+            if (!m_children[i].Sceneitem) {
+                FRTK_CORE_WARN("WGroup has invalid child at index %zu",i );
+                continue;
+            }
+            m_children[i].Sceneitem->draw();
         }
     }
     void Fr_WGroup::draw_lbl_children()
     {
-        for (auto node : m_children) {
-            //TODO : FIXME
-          // node->lbl_draw();
+        for (auto& node : m_children) {
+            // Fix FND-004: Properly draw labels for child widgets with null check
+            if (!node.Sceneitem) {
+                continue;
+            }
+            node.Sceneitem->lblDraw();
         }
     }
     void Fr_WGroup::update_child(std::shared_ptr <Fr_Widget> wd)
     {
         wd->redraw();
     }
-
-    //std::shared_ptr<std::vector<SceneItemStruct>> Fr_WGroup::getChildren() const
-    //{
-    //    return std::make_shared<std::vector<SceneItemStruct>>(m_children);
-    //}
 
     void Fr_WGroup::SetupLight(const glm::mat4& modelview, std::vector<LightInfo>& lights)
     {
@@ -95,16 +99,6 @@ namespace FR {
         }
         return -1; // Return -1 if not found
     }
-
-    //int Fr_WGroup::insert(std::shared_ptr <Fr_Widget>wd, int index_before)
-    //{
-    //    if (m_children.begin() + index_before <= m_children.end())
-    //    {
-    //        m_children->insert(m_children->begin() + index_before, std::move(wd));
-    //        return 0;
-    //    }
-    //    return -1; //error
-    //}
 
     void Fr_WGroup::addWidget(std::shared_ptr <Fr_Widget> wid)
     {

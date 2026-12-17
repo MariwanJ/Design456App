@@ -1763,7 +1763,7 @@ static int nvg__expandStroke(NVGcontext* ctx, float w, float fringe, int lineCap
 	int ncap = nvg__curveDivs(w, NVG_PI, ctx->tessTol);	// Calculate divisions per half circle.
 
 	w += aa * 0.5f;
-	const float invStrokeWidth = 1.0 / w;
+	const float invStrokeWidth = 1.0f / w;
 	// Disable the gradient used for antialiasing when antialiasing is not used.
 	if (aa == 0.0f) {
 		u0 = 0.5f;
@@ -1830,7 +1830,7 @@ static int nvg__expandStroke(NVGcontext* ctx, float w, float fringe, int lineCap
 		}
 
 		t = 0;
-		
+
 		int dir = 1;
 		if(lineStyle > 1 && path->reversed) {
 			dir = -1;
@@ -2405,7 +2405,7 @@ void nvgResetFallbackFontsId(NVGcontext* ctx, int baseFont)
 	fonsResetFallbackFont(ctx->fs, baseFont);
 }
 
-voidnvgResetFallbackFonts(NVGcontext*ctx,const char *baseFont)
+void nvgResetFallbackFonts(NVGcontext*ctx,const char *baseFont)
 {
 nvgResetFallbackFontsId(ctx,nvgFindFont(ctx,baseFont));
 }

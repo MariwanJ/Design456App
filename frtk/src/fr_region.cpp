@@ -25,15 +25,16 @@
 //  Author :Mariwan Jalal    mariwan.jalal@gmail.com
 //
 
-#include "fr_openmesh.h"
+#include <fr_openmesh.h>
+#include <fr_genID.h>
 
 namespace FR
 {
-    Fr_Region::Fr_Region(int id, const std::string& name) : m_id(id), m_name(name)
+    Fr_Region::Fr_Region(const std::string& name) : m_id(genID()), m_name(name)
     {
     }
 
-    int Fr_Region::getId() const
+    uint64_t Fr_Region::getId() const
     {
         return m_id;
     }
@@ -93,22 +94,15 @@ namespace FR
 
     Fr_Region& Fr_RegionManager::createRegion(const std::string& name)
     {
-        const int id = m_nextId++;
-
-        m_regions.emplace_back(id, name);
+        m_regions.emplace_back(name);
 
         return m_regions.back();
     }
 
-    bool Fr_RegionManager::removeRegion(int id)
+    bool Fr_RegionManager::removeRegion(uint64_t id)
     {
-        auto it = std::find_if(
-            m_regions.begin(),
-            m_regions.end(),
-            [id](const Fr_Region& region)
-            {
-                return region.getId() == id;
-            }
+        auto it = std::find_if( m_regions.begin(), m_regions.end(),
+                               [id](const Fr_Region& region){ return region.getId() == id; }
         );
 
         if (it == m_regions.end())
@@ -119,7 +113,7 @@ namespace FR
         return true;
     }
 
-    Fr_Region* Fr_RegionManager::getRegion(int id)
+    Fr_Region* Fr_RegionManager::getRegion(uint64_t id)
     {
         for (auto& region : m_regions)
         {
@@ -130,7 +124,7 @@ namespace FR
         return nullptr;
     }
 
-    const Fr_Region* Fr_RegionManager::getRegion(int id) const
+    const Fr_Region* Fr_RegionManager::getRegion(uint64_t id) const
     {
         for (const auto& region : m_regions)
         {

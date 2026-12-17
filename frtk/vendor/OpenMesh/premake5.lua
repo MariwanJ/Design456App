@@ -163,7 +163,7 @@ project "OpenMesh"
     filter "system:windows"
         staticruntime "On"
         systemversion "latest"
-        buildoptions {  "/external:W0", "/utf-8" } 
+        buildoptions {  "/external:W3", "/utf-8" } 
 
         defines
         {

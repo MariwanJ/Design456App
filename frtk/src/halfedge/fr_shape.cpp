@@ -33,8 +33,9 @@
 
 namespace FR {
     Fr_Shape::Fr_Shape(const std::string& fpath, glm::vec4 color, float silhouette) :Fr_Widget("Shape"),
-        linktoMainWindow(NULL), normalized_(false)
+        linktoMainWindow(NULL), m_normalized(false)
     {
+        m_color.baseColor = color;
         m_label = std::make_shared<Fr_Label>(); //default constructor with default values
 
         if (!m_shader) {
@@ -95,7 +96,8 @@ namespace FR {
 #endif
 
     //Default constructor with no vertices defined
-    Fr_Shape::Fr_Shape() : Fr_Widget(""){
+    Fr_Shape::Fr_Shape() : Fr_Widget(""),
+        linktoMainWindow(nullptr),m_normalized(false), m_Texture2D(nullptr){
     }
 
     Fr_Shape::~Fr_Shape() {
@@ -111,7 +113,7 @@ namespace FR {
     void Fr_Shape::draw() {
 
         glCheckFunc(glBindVertexArray(m_vao));
-        glCheckFunc(glDrawElements(GL_TRIANGLES, m_indices->size(), GL_UNSIGNED_INT, 0));
+        glCheckFunc(glDrawElements(GL_TRIANGLES,(GLsizei) m_indices->size(), GL_UNSIGNED_INT, 0));
         glCheckFunc(glBindVertexArray(0));
     }
 

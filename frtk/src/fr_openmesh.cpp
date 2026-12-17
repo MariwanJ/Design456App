@@ -61,10 +61,6 @@ namespace FR
         release_face_status();
     }
 
-    // ============================================================
-    // Property management
-    // ============================================================
-
     void FrOpenMesh::addProperties()
     {
         add_property(mesh_selected, "mesh:selected");
@@ -160,10 +156,6 @@ namespace FR
             property(f_fake, f) = false;
     }
 
-    // ============================================================
-    // Handle validation
-    // ============================================================
-
     bool FrOpenMesh::validVertex(VertexHandle v) const
     {
         return v.is_valid() &&
@@ -192,10 +184,6 @@ namespace FR
             !status(h).deleted();
     }
 
-    // ============================================================
-    // Mesh state
-    // ============================================================
-
     MeshType FrOpenMesh::meshType() const
     {
         return m_meshType;
@@ -223,10 +211,6 @@ namespace FR
         setFake(value);
     }
 
-    // ============================================================
-    // Mesh selection
-    // ============================================================
-
     void FrOpenMesh::selectMesh(bool selected)
     {
         if (property(mesh_selected) == selected)
@@ -246,10 +230,6 @@ namespace FR
     {
         return property(mesh_selected);
     }
-
-    // ============================================================
-    // Vertex selection
-    // ============================================================
 
     void FrOpenMesh::selectVertex(VertexHandle v, bool selected)
     {
@@ -287,10 +267,6 @@ namespace FR
         return property(v_selected, v);
     }
 
-    // ============================================================
-    // Edge selection
-    // ============================================================
-
     void FrOpenMesh::selectEdge(EdgeHandle e, bool selected)
     {
         if (!validEdge(e))
@@ -326,10 +302,6 @@ namespace FR
 
         return property(e_selected, e);
     }
-
-    // ============================================================
-    // Face selection
-    // ============================================================
 
     void FrOpenMesh::selectFace(FaceHandle f, bool selected)
     {
@@ -367,13 +339,7 @@ namespace FR
         return property(f_selected, f);
     }
 
-    // ============================================================
-    // Halfedge selection
-    // ============================================================
-
-    void FrOpenMesh::selectHalfedge(
-        HalfedgeHandle h,
-        bool selected)
+    void FrOpenMesh::selectHalfedge(HalfedgeHandle h, bool selected)
     {
         if (!validHalfedge(h))
             return;
@@ -406,10 +372,6 @@ namespace FR
     {
         toggleHalfedgeSelection(h);
     }
-
-    // ============================================================
-    // Selection information
-    // ============================================================
 
     size_t FrOpenMesh::selectedVertexCount() const
     {
@@ -487,13 +449,7 @@ namespace FR
             markSelectionChanged();
     }
 
-    // ============================================================
-    // Region assignment
-    // ============================================================
-
-    void FrOpenMesh::setFaceRegion(
-        FaceHandle face,
-        int regionID)
+    void FrOpenMesh::setFaceRegion(FaceHandle face, int regionID)
     {
         if (!validFace(face))
             return;
@@ -525,10 +481,6 @@ namespace FR
 
         return property(f_region, face) == regionID;
     }
-
-    // ============================================================
-    // Topology queries
-    // ============================================================
 
     bool FrOpenMesh::isBoundaryEdge(EdgeHandle edge) const
     {
@@ -615,10 +567,6 @@ namespace FR
         return result;
     }
 
-    // ============================================================
-    // Manifold validation
-    // ============================================================
-
     bool FrOpenMesh::isManifold() const
     {
         for (auto vh : vertices())
@@ -672,12 +620,7 @@ namespace FR
         return isManifold();
     }
 
-    // ============================================================
-    // Geometry helpers
-    // ============================================================
-
-    FrOpenMesh::Point FrOpenMesh::faceCenter(
-        FaceHandle face) const
+    FrOpenMesh::Point FrOpenMesh::faceCenter(FaceHandle face) const
     {
         Point center(0.0, 0.0, 0.0);
 
@@ -700,8 +643,7 @@ namespace FR
         return center;
     }
 
-    FrOpenMesh::Normal FrOpenMesh::faceNormal(
-        FaceHandle face) const
+    FrOpenMesh::Normal FrOpenMesh::faceNormal(FaceHandle face) const
     {
         if (!validFace(face))
             return Normal(0.0, 0.0, 0.0);
@@ -741,10 +683,6 @@ namespace FR
 
         return area;
     }
-
-    // ============================================================
-    // Normal updates
-    // ============================================================
 
     void FrOpenMesh::updateFaceNormals()
     {
@@ -823,15 +761,7 @@ namespace FR
         markGeometryChanged();
     }
 
-    // ============================================================
-    // Coplanarity test
-    // ============================================================
-
-    bool FrOpenMesh::areFacesCoplanar(
-        FaceHandle f0,
-        FaceHandle f1,
-        double normalTolerance,
-        double distanceTolerance) const
+    bool FrOpenMesh::areFacesCoplanar(FaceHandle f0, FaceHandle f1, double normalTolerance, double distanceTolerance) const
     {
         if (!validFace(f0) || !validFace(f1))
             return false;
@@ -917,12 +847,8 @@ namespace FR
         return true;
     }
 
-    bool FrOpenMesh::areCoplanar(
-        const FrOpenMesh& mesh,
-        FaceHandle f0,
-        FaceHandle f1,
-        double normalTolerance,
-        double distanceTolerance) const
+    bool FrOpenMesh::areCoplanar(const FrOpenMesh& mesh, FaceHandle f0, FaceHandle f1,
+                                 double normalTolerance, double distanceTolerance) const
     {
         // Preserve the old API while allowing comparisons
         // against faces belonging to another mesh.
@@ -944,10 +870,6 @@ namespace FR
             distanceTolerance
         );
     }
-
-    // ============================================================
-    // Version tracking
-    // ============================================================
 
     uint64_t FrOpenMesh::topologyVersion() const
     {
@@ -1006,15 +928,18 @@ namespace FR
     {
         ++m_selectionVersion;
     }
+
+
+
+    ////////////////////////////////////////////REGION/////
+
     Fr_Region& FrOpenMesh::createRegion(const std::string& name)
     {
-        const int id = m_nextRegionId++;
-
-        m_regions.emplace_back(id, name);
+        m_regions.emplace_back(name);
 
         return m_regions.back();
     }
-    Fr_Region* FrOpenMesh::getRegion(int id)
+    Fr_Region* FrOpenMesh::getRegion(uint64_t id)
     {
         for (auto& region : m_regions)
         {

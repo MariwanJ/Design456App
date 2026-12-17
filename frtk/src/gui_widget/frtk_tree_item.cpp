@@ -65,14 +65,14 @@ namespace FR {
         int width = getWidth();
 
         if (hasChildren() && m_open) {
-            for (auto child : m_children) {
+            for (auto &child : m_children) {
                 std::shared_ptr<Frtk_Tree_Item> item = std::dynamic_pointer_cast<Frtk_Tree_Item> (child);
                 width = std::max(width, item->getSubtreeWidth());
             }
         }
         return width;
     }
-    bool Frtk_Tree_Item::isOpen(void)
+    bool Frtk_Tree_Item::isOpen(void)const
     {
         return m_open;
     }
@@ -80,7 +80,7 @@ namespace FR {
     {
         m_open = val;
     }
-    bool Frtk_Tree_Item::isTail()
+    bool Frtk_Tree_Item::isTail() const
     {
         return (m_itemType == FRTK_TREE_ITEM_TAIL);
     }
@@ -428,7 +428,7 @@ namespace FR {
         m_itemType = type;
     }
 
-    treeItemtype_t Frtk_Tree_Item::itemType()
+    treeItemtype_t Frtk_Tree_Item::itemType() const
     {
         return m_itemType;
     }
@@ -451,7 +451,7 @@ namespace FR {
     }
 
     bool Frtk_Tree_Item::isPluseClicked() {
-        auto mouse = m_mainWindow->m_sysEvents.mouse;
+        mouse_t & mouse = m_mainWindow->m_sysEvents.mouse;
         float localMouseX = mouse.activeX - absX()+m_x;
         float localMouseY = mouse.activeY - absY()+m_y;
         return (localMouseX >= m_style.toggleIcon.pos.x &&
@@ -461,9 +461,9 @@ namespace FR {
     }
 
     bool Frtk_Tree_Item::isItemClick() {
-        auto mouse = m_mainWindow->m_sysEvents.mouse;
-        float localMouseX = mouse.activeX - absX() + m_x;
-        float localMouseY = mouse.activeY - absY() + m_y;
+        mouse_t &mouse = m_mainWindow->m_sysEvents.mouse;
+        double localMouseX = mouse.activeX - absX() + m_x;
+        double localMouseY = mouse.activeY - absY() + m_y;
         return (localMouseX >= m_x && localMouseX <= m_x + getWidth() + m_style.Hpadding * 0.5f &&
             localMouseY> m_y && localMouseY < m_y + m_style.itemHeight);
     }
@@ -489,7 +489,7 @@ namespace FR {
 
     int Frtk_Tree_Item::handle(int events)
     {
-        auto key = m_mainWindow->m_sysEvents.keyB;
+        Keybaord_t& key = m_mainWindow->m_sysEvents.keyB;
         switch (events) {
         case FR_LEFT_PUSH:
             m_draggin = false;

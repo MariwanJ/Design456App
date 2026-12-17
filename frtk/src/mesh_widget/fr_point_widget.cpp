@@ -32,7 +32,7 @@ namespace FR {
     {
         m_normals = std::make_shared<std::vector<float>>();
         m_textureCoord = std::make_shared<std::vector<float>>();
-        pointSize(m_pointSize); 
+        pointSize(m_pointSize);
         init();           // Initialize buffers, VAO, VBO, etc.
         m_WidgType = NODETYPE::FR_POINT_WIDGET;
     }
@@ -58,7 +58,7 @@ namespace FR {
 
     void Fr_Point_Widget::lbl_draw()
     {
-       
+
     }
 
     void Fr_Point_Widget::lbl_redraw()
@@ -102,7 +102,7 @@ namespace FR {
         m_shader->wdg_selection_prog->SetAttribLocation("position", 0);
         m_shader->wdg_selection_prog->SetAttribLocation("selectionMask", 1); // depending on the status, it will give yellow color or color
         m_shader->wdg_selection_prog->SetUniformMat4("mvp", mvp);
-        
+
         m_shader->wdg_selection_prog->SetUniformVec4("baseColor", m_color.baseColor);
         m_shader->wdg_selection_prog->SetUniformVec4("faceSelectColor", m_color.faceSelectColor);
         m_shader->wdg_selection_prog->SetUniformVec4("edgeSelectColor", m_color.edgeSelectColor);
@@ -113,7 +113,7 @@ namespace FR {
         draw_2d_sel();  //draw_points();
         m_shader->wdg_selection_prog->Disable();
     }
-    
+
     void Fr_Point_Widget::Render(RenderInfo& info) {
         if (!m_active)
             return;
@@ -139,6 +139,7 @@ namespace FR {
 
     int Fr_Point_Widget::handle(int e)
     {
+        (void)e;// TODO : FIXME: RFMOVE IT WHEN YOU WRITE handle
         if (!m_active)
             return 0; //we don't use the event/we don't care
 

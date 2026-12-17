@@ -49,7 +49,7 @@ project "GLFW"
     filter {}
     filter "system:windows"
         staticruntime "On"
-        buildoptions { "/external:W0", "/utf-8" }
+        buildoptions { "/external:W3", "/utf-8" }
 
 
         defines 

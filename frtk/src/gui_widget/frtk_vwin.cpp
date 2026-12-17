@@ -156,6 +156,8 @@ namespace FR {
     }
 
     void Frtk_Vwin::drawLabel(float X, float Y, float W, float H, float rotateAngle) {
+        m_font.pos.x = X;
+        m_font.pos.y = Y;
         m_font.size.w = W;
         m_font.size.h = H;
         m_font.Rotate = rotateAngle;
