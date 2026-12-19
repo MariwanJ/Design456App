@@ -5,6 +5,7 @@ project "freetype"
 
     targetdir ("../../../bin/")
     objdir ("../../../bin_obj/")
+
     
 
      files
@@ -78,6 +79,7 @@ project "freetype"
         "include/freetype/config"
     }
 
+    
     defines {
         "FT2_BUILD_LIBRARY",
 
@@ -110,12 +112,16 @@ project "freetype"
       }
 
    
-    filter {}
-    
+    -- Exclude platform-specific build directories from compilation
+    filter {"files:!builds/amiga/**/*.c", "files:!builds/mac/**/*.c", "files:!builds/win32/**/*.c",
+             "files:!builds/ansi/**/*.c", "files:!builds/atari/**/*.c", "files:!builds/beos/**/*.c",
+             "files:!builds/dos/**/*.c", "files:!builds/os2/**/*.c", "files:!builds/symbian/**/*.c",
+             "files:!builds/vms/**/*.c", "files:!builds/wince/**/*.c"}
+
     filter "system:windows"
         defines { "WIN32", "_DEBUG" }
         systemversion "latest"
-        buildoptions {  "/external:W0", "/utf-8" }
+        buildoptions {  "/external:W3", "/utf-8" }
         
     filter "configurations:Debug"
         runtime "Debug"

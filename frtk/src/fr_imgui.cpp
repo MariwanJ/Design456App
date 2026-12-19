@@ -50,7 +50,7 @@ namespace FR {
         glm::mat4 view = cam.GetViewMatrix();
         float viewManipulateSize = 100.0f;
 
-        ImVec2 pos(x() + w() - (int)viewManipulateSize, y() + 105);
+        ImVec2 pos(x() + w() - static_cast<int>(viewManipulateSize), y() + 105);
         ImVec2 size(viewManipulateSize, viewManipulateSize);
         ImGuizmo::ViewManipulate(
             glm::value_ptr(view),

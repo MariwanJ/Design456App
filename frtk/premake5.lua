@@ -15,10 +15,6 @@ project "frtk"
         "src/**.cpp",
         "src/**.cxx",
         "src/**.c",
-        "vendor/**.h",
-        "vendor/**.cpp",
-        "vendor/**.cxx",
-        "vendor/**.c"
     }
 
     includedirs {

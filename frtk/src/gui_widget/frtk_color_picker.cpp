@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 //
-//  Author :Mariwan Jalal    mariwan.jalal@gmail.com
+//  Author : Mariwan Jalal    mariwan.jalal@gmail.com
 //
 
 #include <gui_widget/frtk_color_picker.h>
@@ -32,14 +32,14 @@ namespace FR {
         Frtk_Box(vg, X, Y, W, H, lbl, b), m_pickerDeg(0.0f), m_picked{ 1.0f },
         m_baseDim{ 0.f }, m_pickerDim{ 0.f }, m_padWidt{ 20.0f }, m_Tdraggin(false), m_Cdraggin(false)
     {
-        r = (m_w < m_h ? m_w : m_h) * 0.5f - 31.0f;
-        m_Tripicker.pos.x = cosf(120.0f / 180.0f * NVG_PI) * r * 0.3f;
-        m_Tripicker.pos.y = sinf(120.0f / 180.0f * NVG_PI) * r * 0.4f;
+        m_r = (m_w < m_h ? m_w : m_h) * 0.5f - 31.0f;
+        m_Tripicker.pos.x = cosf(120.0f / 180.0f * NVG_PI) * m_r * 0.3f;
+        m_Tripicker.pos.y = sinf(120.0f / 180.0f * NVG_PI) * m_r * 0.4f;
 
-        triangelDim.ax = cosf(120.0f / 180.0f * NVG_PI) * r;
-        triangelDim.ay = sinf(120.0f / 180.0f * NVG_PI) * r;
-        triangelDim.bx = cosf(-120.0f / 180.0f * NVG_PI) * r;
-        triangelDim.by = sinf(-120.0f / 180.0f * NVG_PI) * r;
+        triangelDim.ax = cosf(120.0f / 180.0f * NVG_PI) * m_r;
+        triangelDim.ay = sinf(120.0f / 180.0f * NVG_PI) * m_r;
+        triangelDim.bx = cosf(-120.0f / 180.0f * NVG_PI) * m_r;
+        triangelDim.by = sinf(-120.0f / 180.0f * NVG_PI) * m_r;
     }
 
     glm::vec4 Frtk_Color_Picker::pickedColorRGBA()
@@ -78,7 +78,7 @@ namespace FR {
 
         return result;
     }
-    
+
     NVGcolor Frtk_Color_Picker::pickedColorNVG()
     {
         return nvgRGBAf(m_picked.r, m_picked.g, m_picked.b, m_picked.a);
@@ -86,21 +86,21 @@ namespace FR {
 
     CMYK_t Frtk_Color_Picker::pickedColorCMYK()
     {
-        float r = m_picked.r;
-        float g = m_picked.g;
-        float b = m_picked.b;
+        float rr = m_picked.r;
+        float gg = m_picked.g;
+        float bb = m_picked.b;
 
         // find k first
-        float k = 1.0f - glm::max(r, glm::max(g, b));
+        float k = 1.0f - glm::max(rr, glm::max(gg, bb));
 
         // avoid division by zero (pure black)
         if (k == 1.0f)
             return { 0.0f, 0.0f, 0.0f, 1.0f };
 
         CMYK_t result;
-        result.c = (1.0f - r - k) / (1.0f - k);
-        result.m = (1.0f - g - k) / (1.0f - k);
-        result.y = (1.0f - b - k) / (1.0f - k);
+        result.c = (1.0f - rr - k) / (1.0f - k);
+        result.m = (1.0f - gg - k) / (1.0f - k);
+        result.y = (1.0f - bb - k) / (1.0f - k);
         result.k = k;
 
         return result;
@@ -111,12 +111,12 @@ namespace FR {
         float cx = absX() + m_w / 2;
         float cy = absY() + m_h / 2;
 
-        float dx = mouse.activeX - cx;
-        float dy = mouse.activeY - cy;
+        double dx = mouse.activeX - cx;
+        double dy = mouse.activeY - cy;
         float dist = sqrt(dx * dx + dy * dy);
 
-        float r_inner = r;
-        float r_outer = r + 20;
+        float r_inner = m_r;
+        float r_outer = m_r + 20;
         bool result = (dist >= r_inner && dist <= r_outer);
         return result;
     }
@@ -125,15 +125,15 @@ namespace FR {
         auto mouse = m_mainWindow->m_sysEvents.mouse;
         float cx = absX() + m_w / 2;
         float cy = absY() + m_h / 2;
-        float mx = mouse.activeX - cx;
-        float my = mouse.activeY - cy;
+        double mx = mouse.activeX - cx;
+        double my = mouse.activeY - cy;
 
-        float v0x = r * cos(glm::radians(m_pickerDeg));
-        float v0y = r * sin(glm::radians(m_pickerDeg));
-        float v1x = r * cos(glm::radians(m_pickerDeg) + 2 * M_PI / 3);
-        float v1y = r * sin(glm::radians(m_pickerDeg) + 2 * M_PI / 3);
-        float v2x = r * cos(glm::radians(m_pickerDeg) + 4 * M_PI / 3);
-        float v2y = r * sin(glm::radians(m_pickerDeg) + 4 * M_PI / 3);
+        float v0x = m_r * cos(glm::radians(m_pickerDeg));
+        float v0y = m_r * sin(glm::radians(m_pickerDeg));
+        float v1x = m_r * cos(glm::radians(m_pickerDeg) + 2 * M_PI / 3);
+        float v1y = m_r * sin(glm::radians(m_pickerDeg) + 2 * M_PI / 3);
+        float v2x = m_r * cos(glm::radians(m_pickerDeg) + 4 * M_PI / 3);
+        float v2y = m_r * sin(glm::radians(m_pickerDeg) + 4 * M_PI / 3);
 
         auto cross = [](float ax, float ay, float bx, float by, float px, float py) {
             return (bx - ax) * (py - ay) - (by - ay) * (px - ax);
@@ -170,7 +170,7 @@ namespace FR {
         float my = m_Tripicker.pos.y;
 
         // triangle vertices
-        float x0 = r, y0 = 0;
+        float x0 = m_r, y0 = 0;
         float x1 = triangelDim.ax, y1 = triangelDim.ay;
         float x2 = triangelDim.bx, y2 = triangelDim.by;
 
@@ -192,7 +192,6 @@ namespace FR {
         result.a = 1.0f;
         return result;
     }
-
 
     void Frtk_Color_Picker::draw_pad_cursor() {
         float r1 = (m_w < m_h ? m_w : m_h) * 0.5f - 5.0f;
@@ -224,7 +223,6 @@ namespace FR {
         nvgStrokeWidth(m_vg, 1.0f);
         nvgStroke(m_vg);
     }
-
 
     void Frtk_Color_Picker::draw_colPad() {
         float ax, ay, bx, by, aeps;
@@ -262,19 +260,19 @@ namespace FR {
         float hue = m_pickerDeg / 360.0f;
 
         nvgBeginPath(m_vg);
-        nvgMoveTo(m_vg, r, 0);
+        nvgMoveTo(m_vg, m_r, 0);
         nvgLineTo(m_vg, triangelDim.ax, triangelDim.ay);
         nvgLineTo(m_vg, triangelDim.bx, triangelDim.by);
         nvgClosePath(m_vg);
 
-        paint = nvgLinearGradient(m_vg, r, 0, triangelDim.ax, triangelDim.ay,
-            nvgHSLA(hue, 1.0f, 0.5f, 255), nvgRGBAf(1.f, 1.f, 1.f, 1.f));
+        paint = nvgLinearGradient(m_vg, m_r, 0, triangelDim.ax, triangelDim.ay,
+                                  nvgHSLA(hue, 1.0f, 0.5f, 255), nvgRGBAf(1.f, 1.f, 1.f, 1.f));
         nvgFillPaint(m_vg, paint);
         nvgFill(m_vg);
 
-        paint = nvgLinearGradient(m_vg, (r + triangelDim.ax) * 0.5f, (0 + triangelDim.ay) * 0.5f,
-            triangelDim.bx, triangelDim.by,
-            nvgRGBAf(0.0f, 0.0f, 0.0f, 0.0f), nvgRGBAf(0.0f, 0.0f, 0.0f, 1.0f));
+        paint = nvgLinearGradient(m_vg, (m_r + triangelDim.ax) * 0.5f, (0 + triangelDim.ay) * 0.5f,
+                                  triangelDim.bx, triangelDim.by,
+                                  nvgRGBAf(0.0f, 0.0f, 0.0f, 0.0f), nvgRGBAf(0.0f, 0.0f, 0.0f, 1.0f));
         nvgFillPaint(m_vg, paint);
         nvgFill(m_vg);
 
@@ -302,12 +300,11 @@ namespace FR {
         nvgFill(m_vg);
     }
     void Frtk_Color_Picker::draw() {
-        draw_box(m_vg, m_boxType, { {m_x,m_y}, {m_w,m_h} }, m_cornerRadius, FRTK_NORMAL_BORDER, glmToNVG(m_color), glmToNVG(m_bkg_color), true);
+        draw_box(m_vg, m_boxType, { { m_x,m_y },{ m_w,m_h } }, m_cornerRadius, FRTK_NORMAL_BORDER, glmToNVG(m_color), glmToNVG(m_bkg_color), true);
         draw_colPad();
         baseTriangle();
     }
     void Frtk_Color_Picker::updateMousePos() {
-
         auto mouse = m_mainWindow->m_sysEvents.mouse;
 
         float dx = mouse.activeX - mouse.prevX;
@@ -323,7 +320,7 @@ namespace FR {
         m_Tripicker.pos.x += localDX;
         m_Tripicker.pos.y += localDY;
 
-        float x0 = r;
+        float x0 = m_r;
         float y0 = 0;
         float x1 = triangelDim.ax;
         float y1 = triangelDim.ay;
@@ -357,24 +354,24 @@ namespace FR {
         auto mouse = m_mainWindow->m_sysEvents.mouse;
         if (ev == FR_LEFT_DRAG_PUSH || ev == FR_LEFT_PUSH || ev == FR_LEFT_DRAG_MOVE) {
             if (insideColorPad()) {
-                if(!m_Cdraggin)
+                if (!m_Cdraggin)
                     m_Tdraggin = true;
                 pickerDeg();
-                
-            }else
+            }
+            else
                 if (insideTriangle()) {
-                    if(!m_Tdraggin)
-                    m_Cdraggin = true;
+                    if (!m_Tdraggin)
+                        m_Cdraggin = true;
                     updateMousePos();
                     do_callback();
                 }
         }
         else if (ev == FR_LEFT_DRAG_RELEASE || ev == FR_LEFT_RELEASE) {
-            if(m_Tdraggin || m_Cdraggin){
-            m_picked = colorFromTriangle();
-            m_Tdraggin = false;
-            m_Cdraggin = false;
-            do_callback();
+            if (m_Tdraggin || m_Cdraggin) {
+                m_picked = colorFromTriangle();
+                m_Tdraggin = false;
+                m_Cdraggin = false;
+                do_callback();
             }
         }
         return 0;

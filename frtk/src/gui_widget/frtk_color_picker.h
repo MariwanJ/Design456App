@@ -86,7 +86,7 @@ namespace FR {
         float m_padWidt;
         bool m_Tdraggin;
         bool m_Cdraggin;
-        float r;
+        float m_r;
     };
 }
 #endif //FRTK_FRTK_COLOR_PICKER_H
