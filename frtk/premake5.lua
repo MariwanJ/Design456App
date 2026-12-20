@@ -139,7 +139,7 @@ project "frtk"
         }
         defines {
             "_GLFW_X11",
-            "GLFW_EXPOSE_NATIVE_X11",
+           --- "GLFW_EXPOSE_NATIVE_X11",
             "FRTK_PLATFORM_LINUX",
         }
         links { "GL", "dl", "pthread" }

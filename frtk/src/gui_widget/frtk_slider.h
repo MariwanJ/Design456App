@@ -65,8 +65,8 @@ namespace FR {
         range_t Range() const;
         bool isMouseInsideSliderBar();
         void sliderType(const slidertype_t& t);
-        circle_posRadius_t& Frtk_Slider::knobDim();
-        const circle_posRadius_t& Frtk_Slider::knobDim() const;
+        circle_posRadius_t& knobDim();
+        const circle_posRadius_t& knobDim() const;
         void stepSize(const float& step);
         float stepSize();
 

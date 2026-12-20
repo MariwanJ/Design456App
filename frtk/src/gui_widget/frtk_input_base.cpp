@@ -233,6 +233,7 @@ namespace FR {
         m_text.selStart = beg;
         m_text.cursorPos = end;
         cut(end - beg);
+        return 0;
     }
     int Frtk_Input_Base::insert(const char* t, int length) {
         if (!t || length <= 0)
@@ -631,8 +632,8 @@ namespace FR {
                         double v;
                         accept = isSoftValidDouble(future) || isDouble(future, v);
                     }
-                    if (!accept) { 
-                        FRTK_BEEP; 
+                    if (!accept) {
+                        FRTK_BEEP;
                         continue;
                     }
                     // Commit insertion

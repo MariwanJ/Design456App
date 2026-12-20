@@ -30,6 +30,7 @@
 
 #include <frtk.h>
 
+
 //  OpenGL / GLAD / GLFW
 #if defined(__APPLE__)
 #error FRTK NOT IMPLEMENTED FOR APPLE
@@ -38,6 +39,16 @@
 #include <glad/glad.h>          // Modern OpenGL loader
 #include <GLFW/glfw3.h>         // GLFW context and window
 #include <GLFW/glfw3native.h>   // Native access (X11 on Linux)
+
+
+#if defined(_WIN32) || defined(_WIN64)
+#include <windows.h>
+#include <direct.h>  // _getcwd
+#else
+#include <unistd.h>  // getcwd
+#endif
+
+
 
 #define NANOVG_GL3
 //NanoVG
@@ -72,12 +83,7 @@
 
 
 
-#if defined(_WIN32) || defined(_WIN64)
-#include <windows.h>
-#include <direct.h>  // _getcwd
-#else
-#include <unistd.h>  // getcwd
-#endif
+
 
 // Logging / Instrumentation
 #include <fr_constants.h>

@@ -36,7 +36,9 @@ project "Design456App"
         buildoptions { "/utf-8" }
 
     filter "system:linux"
-        defines { "FRTK_PLATFORM_LINUX", "GLFW_EXPOSE_NATIVE_X11" }
+        defines { "FRTK_PLATFORM_LINUX", 
+    ---    "GLFW_EXPOSE_NATIVE_X11"
+     }
         links { "GL", "dl", "pthread", "X11", "Xrandr", "Xinerama", "Xxf86vm", "Xcursor" }
 
     filter "configurations:Debug"
