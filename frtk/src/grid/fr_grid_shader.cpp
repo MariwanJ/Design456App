@@ -28,7 +28,6 @@
 #include <glm/gtx/transform.hpp>
 #include <grid/fr_grid_shader.h>
 #include <fr_shader_program.h>
-#include <glad/glad.h>
 #include <fr_window.h>
 namespace FR {
     static const glm::mat4 kShadowMapBiasMatrix(

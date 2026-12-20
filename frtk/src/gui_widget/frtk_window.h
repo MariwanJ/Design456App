@@ -29,8 +29,6 @@
 
 #include <frtk.h>
 #include <frtk_api.h>
-
-#include <GLFW/glfw3.h>
 #include <fr_core.h>
 #include <gui_widget/frtk_vwin.h>
 
@@ -55,7 +53,7 @@ namespace FR {
         virtual void setDecorated(GLFWwindow* w, bool decorated);
         int render(void);
         void initSystemEvents();
-        
+
         static Frtk_Window* getWindow();
 
         static Frtk_Window* sp_popWindow;
@@ -71,7 +69,7 @@ namespace FR {
         static screenDim_t m_ViewPort;
         GLFWcursor* cursorHand = nullptr;
         GLFWcursor* cursorCrosshair = nullptr;
-        
+
         virtual void init(void) override;
 
         static void glfwWindosResize(GLFWwindow* window, int width, int height);

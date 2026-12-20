@@ -1,127 +1,50 @@
-
 project "Design456App"
     kind "ConsoleApp"
     language "C++"
     cppdialect "C++17"
     staticruntime "on"
 
-    -- Output directories
-    targetdir "../bin/"
-    objdir "../bin_obj/"
+    targetdir "%{wks.location}/bin/"
+    objdir "%{wks.location}/bin_obj/"
+    debugdir "%{wks.location}/bin/"
 
-    -- Source files
-    files {
-        "src/**.h",
-        "src/**.cpp"
-    }
+    files { "src/**.h", "src/**.cpp" }
 
-    -- Include directories
     includedirs {
-        "../frtk/src",
+        "src",
+        "%{wks.location}/frtk/src",
+        "%{IncludeDir.GLFW}",
         "%{IncludeDir.Glad}",
         "%{IncludeDir.imGui}",
         "%{IncludeDir.ImGuizmo}",
-        "%{IncludeDir.GLFW}",
+        "%{IncludeDir.spdlog}",
+        "%{IncludeDir.yaml_cpp}",
         "%{IncludeDir.glm}",
         "%{IncludeDir.OpenMesh}",
-        "%{IncludeDir.freeImage}",
         "%{IncludeDir.objloader}",
-        "%{IncludeDir.spdlog}",
         "%{IncludeDir.freetype}",
         "%{IncludeDir.nanovg}",
+        "%{IncludeDir.tinyfiledialogs}",
+        "%{IncludeDir.instrumentation}"
     }
 
-    -- Common defines
-    defines {
-        "GLFW_INCLUDE_NONE",
-        "FRTK_ENABLE_ASSERTS",
-        "_USE_MATH_DEFINES",
-        "GLAD_GL_IMPLEMENTATION"
-    }
+    links { "frtk" }   -- Premake adds the "d" suffix in Debug automatically
 
-    -- Library directories
-    libdirs {
-        "../bin/"
-    }
+    filter "system:windows"
+        systemversion "latest"
+        defines { "FRTK_PLATFORM_WINDOWS", "GLFW_EXPOSE_NATIVE_WIN32" }
+        buildoptions { "/utf-8" }
 
-    -- Common libraries
-    local commonLinks = {
-        "frtk",
-    }
+    filter "system:linux"
+        defines { "FRTK_PLATFORM_LINUX", "GLFW_EXPOSE_NATIVE_X11" }
+        links { "GL", "dl", "pthread", "X11", "Xrandr", "Xinerama", "Xxf86vm", "Xcursor" }
 
-    -- Debug configuration
     filter "configurations:Debug"
-        defines { "FRTK_DEBUG" }
         runtime "Debug"
         symbols "on"
-        links { commonLinks }
 
-    -- Release configuration
     filter "configurations:Release"
-        defines { "FRTK_RELEASE" }
         runtime "Release"
         optimize "on"
-        links { commonLinks }
 
-    -- Windows configuration
-    filter "system:windows"
-        toolset "v145"
-
-        defines {
-            "FRTK_PLATFORM_WINDOWS",
-            "GLFW_EXPOSE_NATIVE_WIN32"
-        }
-
-        links {
-            "opengl32.lib",
-            "gdiplus.lib"
-        }
-
-        buildoptions {
-            "/W3",
-            "/utf-8"
-        }
-
-        -- Windows runtime: ensure DLL is next to EXE
-        -- postbuildcommands {
-        --     "{COPY} ../bin/freetype.dll %{cfg.targetdir}"
-        -- }
-
-    -- Linux configuration
-    filter "system:linux"
-        defines {
-            "FRTK_PLATFORM_LINUX"
-        }
-
-        buildoptions {
-            "-Wall",
-            "-Wextra",
-            "-Wconversion",
-            "-Wfloat-conversion",
-            -- "-Werror",
-            "-fPIC",
-            "-ggdb",
-            "-fdiagnostics-color=auto",
-            "-finput-charset=UTF-8",
-            "-fexec-charset=UTF-8"
-        }
-
-        -- Runtime library lookup
-        -- linkoptions {
-        --     "-Wl,-rpath,$ORIGIN"
-        -- }
-
-        links {
-            "GL",
-            "dl",
-            "pthread",
-            "X11",
-            "Xrandr",
-            "Xinerama",
-            "Xxf86vm",
-            "Xcursor",
-            commonLinks
-        }
-
-    -- Reset filters
     filter {}

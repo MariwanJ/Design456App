@@ -25,13 +25,9 @@
 //  Author :Mariwan Jalal    mariwan.jalal@gmail.com
 //
 #include <fr_openmesh.h>
-#include <fr_openmesh.h>
 
 namespace FR
 {
-    // ============================================================
-    // Constructor / Destructor
-    // ============================================================
 
     FrOpenMesh::FrOpenMesh(MeshType type)
         : m_meshType(type)

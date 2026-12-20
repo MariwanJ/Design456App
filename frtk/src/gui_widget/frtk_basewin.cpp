@@ -28,7 +28,7 @@
 #include<gui_widget/frtk_basewin.h>
 #include <fr_log.h>
 namespace FR {
-    
+
     Frtk_BaseWin::Frtk_BaseWin(float X, float Y, float W, float H, std::string lbl, BOX_TYPE b, bool hasHeader) :
         Frtk_Widget(X, Y, W, H, lbl, b), m_hasHeader(hasHeader) {
         init();
@@ -194,8 +194,8 @@ namespace FR {
     {
       //should be subclassed
     }
-    
-    const FontData_t &Frtk_BaseWin::getFontData() 
+
+    const FontData_t &Frtk_BaseWin::getFontData()
     {
         return m_data;
     }

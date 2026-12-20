@@ -29,7 +29,6 @@
 #include <cmath>
 #include <glm/gtx/transform.hpp>
 #include <glm/gtc/matrix_transform.hpp>
-#include <glad/glad.h>
 #include <fr_camera.h>
 #include <fr_window.h>
 #include <cassert>

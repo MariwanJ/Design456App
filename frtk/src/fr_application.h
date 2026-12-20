@@ -28,9 +28,7 @@
 #ifndef Application_h
 #define Application_h
 
-#include<fr_core.h>
 #include<fr_window.h>
-#include <frtk.h>
 
 namespace FR {
     class Fr_Application : public Fr_Window {

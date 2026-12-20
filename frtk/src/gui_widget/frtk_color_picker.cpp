@@ -111,8 +111,8 @@ namespace FR {
         float cx = absX() + m_w / 2;
         float cy = absY() + m_h / 2;
 
-        double dx = mouse.activeX - cx;
-        double dy = mouse.activeY - cy;
+        float dx = mouse.activeX - cx;
+        float dy = mouse.activeY - cy;
         float dist = sqrt(dx * dx + dy * dy);
 
         float r_inner = m_r;
@@ -125,8 +125,8 @@ namespace FR {
         auto mouse = m_mainWindow->m_sysEvents.mouse;
         float cx = absX() + m_w / 2;
         float cy = absY() + m_h / 2;
-        double mx = mouse.activeX - cx;
-        double my = mouse.activeY - cy;
+        float mx = mouse.activeX - cx;
+        float my = mouse.activeY - cy;
 
         float v0x = m_r * cos(glm::radians(m_pickerDeg));
         float v0y = m_r * sin(glm::radians(m_pickerDeg));
@@ -156,7 +156,7 @@ namespace FR {
 
         float hue = atan2(dy, dx);
         if (hue < 0)
-            hue += 2 * M_PI;
+            hue += 2.f * M_PI;
 
         m_pickerDeg = glm::degrees(hue);  // shift so 12 o'clock = 0°
         if (m_pickerDeg >= 360.0f)

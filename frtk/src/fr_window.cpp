@@ -464,7 +464,7 @@ namespace FR {
         //auto bb = runFRTKToolbarDemo();
         //bb->parent(this);
         //m_frtkWindow.emplace_back(bb);
-        
+
         //This leftPanel should be before toolbars. Since its head is affecting the toolbar : TODO : FIXME
         Dim_float_t dim = { {0.0f, 58.0f,},{400.0f, h() - 28.f} };
         m_leftPanel = std::make_shared<Frtk_LeftPanel>(dim.pos.x, dim.pos.y, dim.size.w, dim.size.h,"",FRTK_FLAT_BOX, false);
@@ -683,7 +683,7 @@ namespace FR {
                             case GLFW_KEY_LEFT:
                             case GLFW_KEY_UP:
                             {
-                                // Compute next focusable widget in this GUI window
+                                // Compute next focus-able widget in this GUI window
                                 Frtk_Widget* next = nullptr;
 
                                 if (g_focusedWdgt.current) {
@@ -702,7 +702,7 @@ namespace FR {
                                     }
                                 }
                                 else {
-                                    // No focused widget -> pick first focusable child
+                                    // No focused widget -> pick first focus-able child
                                     if (g_focusedWdgt.keyboardOwner->m_guiWindow->navigate_focus(key))
                                         next = g_focusedWdgt.keyboardOwner->m_guiWindow->focusedChild();
                                 }

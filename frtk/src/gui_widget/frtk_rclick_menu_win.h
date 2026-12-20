@@ -29,8 +29,6 @@
 
 #include <frtk.h>
 #include <frtk_api.h>
-
-#include <GLFW/glfw3.h>
 #include <fr_core.h>
 #include <gui_widget/frtk_window.h>
 
@@ -40,7 +38,7 @@ namespace FR {
         Frtk_Rclick_menuWin(int X, int Y, int W, int H, std::string lbl, BOX_TYPE b = FRTK_UP_BOX);
         virtual void show() override;
     protected:
-        
+
     };
 }
 #endif //FRTK_RCLICK_MENUWIN_H

@@ -48,7 +48,7 @@ namespace FR {
         const char* result = tinyfd_openFileDialog(
             m_title.c_str(),
             m_defaultpath.c_str(),
-            filters.size(),
+            static_cast<int>(filters.size()),
             filters.data(),
             NULL,
             0
