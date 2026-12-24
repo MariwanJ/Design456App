@@ -171,7 +171,7 @@ namespace FR {
         gl_version_major(4),
         gl_version_minor(6),
         m_NaviCube(true),
-        m_MainToolbar(nullptr),
+        m_MainTB(nullptr),
         mouseDefaults{ 0 },
         radiusXYZ(0.0f),
         m_winType(FRTK_WIN_TYPE::NORMAL),
@@ -284,7 +284,7 @@ namespace FR {
         float W = float(wGl);
         float H = float(hGl);
         m_ViewPort = { xGl,yGl,wGl,hGl };
-        m_MainToolbar->w(W);
+        m_MainTB->w(W);
         m_selectionTB->x(W / 2 - FRTK_TOOLBAR_HEIGHT * 2);
         m_leftPanel->h(H);
     }
@@ -470,9 +470,9 @@ namespace FR {
         m_leftPanel = std::make_shared<Frtk_LeftPanel>(dim.pos.x, dim.pos.y, dim.size.w, dim.size.h,"",FRTK_FLAT_BOX, false);
         m_frtkWindow.emplace_back(m_leftPanel);
 
-        m_MainToolbar = createMainToolbar();
-        m_MainToolbar->parent(this);
-        m_frtkWindow.emplace_back(m_MainToolbar);
+        m_MainTB = createMainToolbar();
+        m_MainTB->parent(this);
+        m_frtkWindow.emplace_back(m_MainTB);
 
         m_selectionTB = createSelectionToolbar();
         m_selectionTB->parent(this);
