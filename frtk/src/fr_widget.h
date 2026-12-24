@@ -304,12 +304,12 @@ namespace FR {
             get a transform for their position based on the
             vertices. This is to avoid the confusion you get
             in FreeCAD as not always the object is relative to
-           origin which make translation, rotation more confusing.
+            origin which make translation, rotation more confusing.
         */
         Fr_Transform m_transform;
 
     protected:
-        
+
         void rebaseVerticesToLocalSpace();
 
         virtual void lbl_draw();

@@ -89,6 +89,7 @@ namespace FR {
             newObj->Translate(0, 0, 0);
             newObj->Scale(1, 1, 1);
             newObj->Rotate(0, 1, 0, 0); //TODO CHECK ME
+
             //texture
             newObj->m_Texture2D = std::make_shared<Fr_Texture2D>();
             std::string TexturePath = EXE_CURRENT_DIR + "/resources/Texture/";
@@ -602,7 +603,7 @@ namespace FR {
         float closestT = std::numeric_limits<float>::max();
         glm::vec3 intersectionPoint(0.0f, 0.0f, 0.0f);
         int IndexOfclosestItem = -1;
-        for (size_t i = 0; i < m_world.size(); ++i) {
+        for (int i = 0; i < static_cast<int>(m_world.size()); ++i) {
             if (!m_world[i].Sceneitem) {
                 FRTK_CORE_WARN("findClosestMeshToRay: Invalid world entry at index %zu", i);
                 continue;

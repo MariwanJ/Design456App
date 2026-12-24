@@ -55,7 +55,7 @@ namespace FR {
         case FR_POINT: {
             glCheckFunc(glEnable(GL_PROGRAM_POINT_SIZE));
             glCheckFunc(glPointSize(m_pointSize));
-            glCheckFunc(glDrawArrays(GL_POINTS, 0, m_selectionData.vertices.size() / 3));
+            glCheckFunc(glDrawArrays(GL_POINTS, 0, static_cast<GLsizei>(m_selectionData.vertices.size() / 3)));
         }break;
 
         case FR_LINES: {

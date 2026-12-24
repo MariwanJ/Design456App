@@ -33,7 +33,7 @@
 namespace FR {
     void Fr_Window::showRightClickMenu() {
         //Right click should activate the pop up windows which has a bunch of commands, and menus
-               //TODO : make this to be more elegant and create the right-click menu
+        //TODO : make this to be more elegant and create the right-click menu
         if (m_rightClickMenu) {
             //if it was visible - remove it
             m_rightClickMenu->Exit();

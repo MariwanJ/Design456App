@@ -26,7 +26,7 @@
 //
 
 #include <frtk.h>
-#include<fr_constants.h>
+#include <fr_constants.h>
 #include <fr_window.h>
 #include "fr_gl3callbacks.h"
 
@@ -478,5 +478,5 @@ namespace FR {
         mFace->SetColor(glm::vec4(FR_GREENYELLOW));
         activeScene->addObject(mFace, "Fr_Face_Widget");
     }
- 
+
 }

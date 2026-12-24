@@ -491,7 +491,12 @@ namespace FR {
 
                 ImGuiIO& io = ImGui::GetIO();
                 if (m_rightClickMenu)
+                {
                     m_rightClickMenu->render();
+                    // CRITICAL: Restore main window context after popup rendering
+                    // VAOs were created with main window context, popup context cannot use them
+                    glfwMakeContextCurrent(getCurrentGLWindow());
+                }
                 activeScene->RenderScene();
                 renderNewGUI();
                 renderimGUI(data);

@@ -43,8 +43,6 @@ namespace FR {
         }
     }
 
-
-
     Frtk_Rclick_menuWin::Frtk_Rclick_menuWin(int X, int Y, int W, int H, std::string lbl, BOX_TYPE b) :
         Frtk_Window( X, Y, W, H, lbl, b) {
         m_wdgType = FRTK_GLFW_RIGT_CLICK_WIN;
@@ -56,13 +54,10 @@ namespace FR {
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, gl_version_minor);
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
         glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
-        glfwWindowHint(GLFW_DECORATED, GL_FALSE); //disable decoration 
-        glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);  //disable realizable 
+        glfwWindowHint(GLFW_DECORATED, GL_FALSE); //disable decoration
+        glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);  //disable realizable
 
-        m_glfWindow = glfwCreateWindow(
-            glfDim.size.w, glfDim.size.h,
-            "NanoVG Popup",
-            NULL,
+        m_glfWindow = glfwCreateWindow(glfDim.size.w, glfDim.size.h,"NanoVG Popup",NULL,
             m_linkToMainWindow->getCurrentGLWindow() // share context
         );
 
@@ -86,7 +81,7 @@ namespace FR {
         glfwSetScrollCallback(m_glfWindow, scroll_callback);
 
         m_vg = nvgCreateGL3(NVG_ANTIALIAS | NVG_STENCIL_STROKES);
-        
+
         glfwSetWindowFocusCallback(m_glfWindow, window_focus_callback);
 
         if (!m_vg)
@@ -95,4 +90,4 @@ namespace FR {
     }
 
     }
-  
+

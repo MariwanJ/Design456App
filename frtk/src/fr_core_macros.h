@@ -71,6 +71,8 @@ namespace FR {
 #define FRTK_CORE_APP_ASSERT(x, ...)
 #endif
 
+
+
 // OpenGL error helpers
 #define GLResetError() while(glGetError() != GL_NO_ERROR)
 #ifdef _DEBUG
@@ -78,6 +80,9 @@ namespace FR {
 #else
 #define glCheckFunc(x) x
 #endif
+
+
+
 
 #define setBIT(x)          (1u << (x))
 #define clearBIT(value, x) ((value) & ~(1u << (x)))

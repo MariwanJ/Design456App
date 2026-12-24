@@ -172,6 +172,9 @@ namespace FR {
     int Frtk_Window::render(void) {
         if (m_glfWindow) {
             if (!glfwWindowShouldClose(m_glfWindow)) {
+                // Ensure popup context is current before rendering
+                glfwMakeContextCurrent(m_glfWindow);
+                
                 int winWidth, winHeight;
                 glfwGetFramebufferSize(m_glfWindow, &winWidth, &winHeight);
                 glViewport(0, 0, winWidth, winHeight);
@@ -181,7 +184,13 @@ namespace FR {
                 draw();
                 nvgEndFrame(m_vg);
                 glfwSwapBuffers(m_glfWindow);
-                glfwPollEvents();
+                
+                // DO NOT call glfwPollEvents() here!
+                // The popup should not process events independently.
+                // All events should be handled by the main window's event loop.
+                // Calling glfwPollEvents() can trigger the popup's destruction
+                // while the main window's context is still being used, causing
+                // OpenGL error 1282 (GL_INVALID_OPERATION) when VAOs are bound.
             }
             else {
                 glfwMakeContextCurrent(m_glfWindow);

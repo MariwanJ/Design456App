@@ -54,7 +54,6 @@ namespace FR {
 
     protected:
         bool m_normalized;
-        Fr_Window* linktoMainWindow;
         void LoadLights(std::shared_ptr<ShaderProgram> program, const std::vector<LightInfo>& lights);
         void RenderSilhouette(const glm::mat4& mvp);
         const size_t kMaxLights = 8;

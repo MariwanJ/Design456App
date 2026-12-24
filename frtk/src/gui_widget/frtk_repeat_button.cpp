@@ -78,7 +78,7 @@ namespace FR {
             m_repeatTimer -= delta_time;
             if (m_repeatTimer <= 0.0f) {
                 do_callback();
-                m_repeatTimer = m_delayBetweenCallbacks; 
+                m_repeatTimer = m_delayBetweenCallbacks;
             }
         }
         return 0;
