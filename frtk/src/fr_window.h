@@ -62,7 +62,7 @@ namespace FR {
 
     protected:
         Fr_Window(int x, int y, int w, int h, const std::string& label);
-        
+
 
     public:
         void RenderAxisGizmo(void);
@@ -203,11 +203,15 @@ namespace FR {
         std::shared_ptr<Frtk_LeftPanel> m_leftPanel;
 
     protected:
-
-        std::shared_ptr<Frtk_ToolBarVwin>  createMainToolbar();
+        // Toolbars creation
+        std::shared_ptr<Frtk_ToolBarVwin> createMainToolbar();
         std::shared_ptr<Frtk_ToolBarVwin> createSelectionToolbar();
-        std::shared_ptr<Frtk_ToolBarVwin> m_MainToolbar;
+        std::shared_ptr<Frtk_ToolBarVwin> createToolsToolbar();
+
+        // Toolbars holder
+        std::shared_ptr<Frtk_ToolBarVwin> m_MainTB;
         std::shared_ptr<Frtk_ToolBarVwin> m_selectionTB;
+        std::shared_ptr<Frtk_ToolBarVwin> m_toolsTB;
 
         FRTK_WIN_TYPE m_winType;
         static screenDim_t m_ViewPort;
@@ -216,6 +220,7 @@ namespace FR {
         GLFWcursor* cursorCrosshair = nullptr;
 
         void mainToolbar_callback(size_t index, void* data = nullptr);
+        void toolsToolbar_callback(size_t index, void* data = nullptr);
         void selectionToolbar_callback(size_t index, void* data = nullptr);
         int imgui_menu();
 
