@@ -111,10 +111,6 @@ namespace FR {
             }
             }
             btn->name(item.name);
-            if (first) {
-                btn->value(1);
-                first = true;//First get ON value
-            }
             btn->boxType(item.boxType);
             btn->tooltips(item.tooltips);
 

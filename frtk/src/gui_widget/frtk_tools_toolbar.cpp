@@ -27,6 +27,7 @@
 
 #include <gui_widget/frtk_main_toolbar.h>
 #include <gui_widget/frtk_toolbar_vwin.h>
+#include <gui_widget/frtk_multi_toolbar_vwin.h>
 #include <gui_widget/frtk_toggle_button.h>
 #include <fr_file_dialog.h>
 #include <fr_window.h>
@@ -38,7 +39,7 @@ namespace FR {
     void Fr_Window::toolsToolbar_callback(size_t index, void* data) {
         std::shared_ptr<Fr_Window> win = Fr_Window::getFr_Window();
         switch (index) {
-        // TOOLS
+            // TOOLS
         case FR_TOOLS_EXTRUDE: {
         } break;
         case FR_TOOLS_EXTRACT: {
@@ -496,7 +497,8 @@ namespace FR {
              "",
            },
         };
-        std::shared_ptr<Frtk_ToolBarVwin>tb3 = std::make_shared<Frtk_ToolBarVwin>(0.0f, 22.0f, w(), FRTK_TOOLBAR_HEIGHT, "", tools1, true);
+        //TODO : CHECK THE DIM
+        std::shared_ptr<Frtk_MultiToolBarVwin>tb3 = std::make_shared<Frtk_MultiToolBarVwin>(0.0f, 22.0f, w(), FRTK_TOOLBAR_HEIGHT * 3 + 2, "", tools1, true);
         tb3->widgetType(FRTK_TOOLBARWIN);
         return tb3;
     }

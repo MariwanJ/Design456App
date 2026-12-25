@@ -35,7 +35,6 @@
  */
  //NanoVG
 
-
 #include <fr_window.h>
 #include <fr_widget.h>
 
@@ -79,13 +78,12 @@ namespace FR {
         (void)error;
         fprintf(stderr, "Error: %s\n", description);
     }
-    screenDim_t Fr_Window::m_ViewPort{ {50,50}, {800,600 } };
+    screenDim_t Fr_Window::m_ViewPort{ { 50,50 },{ 800,600 } };
 
     SelectionMode  m_currentSelMode = SelectionMode::MESH;
 
     // Destructor
-    Fr_Window::~Fr_Window() {
-    }
+    Fr_Window::~Fr_Window() {}
 
     // Singleton accessor
     std::shared_ptr<Fr_Window> Fr_Window::getFr_Window(int x, int y, int w, int h, const std::string& label) {
@@ -285,6 +283,7 @@ namespace FR {
         float H = float(hGl);
         m_ViewPort = { xGl,yGl,wGl,hGl };
         m_MainTB->w(W);
+        m_toolsTB->w(W);
         m_selectionTB->x(W / 2 - FRTK_TOOLBAR_HEIGHT * 2);
         m_leftPanel->h(H);
     }
@@ -466,13 +465,17 @@ namespace FR {
         //m_frtkWindow.emplace_back(bb);
 
         //This leftPanel should be before toolbars. Since its head is affecting the toolbar : TODO : FIXME
-        Dim_float_t dim = { {0.0f, 58.0f,},{400.0f, h() - 28.f} };
-        m_leftPanel = std::make_shared<Frtk_LeftPanel>(dim.pos.x, dim.pos.y, dim.size.w, dim.size.h,"",FRTK_FLAT_BOX, false);
+        Dim_float_t dim = { { 0.0f, FRTK_TOOLBAR_HEIGHT + FRTK_MULTI_TOOLBAR_HEIGHT - 4.0f, },{ 400.0f, h() - 28.f } };
+        m_leftPanel = std::make_shared<Frtk_LeftPanel>(dim.pos.x, dim.pos.y, dim.size.w, dim.size.h, "", FRTK_FLAT_BOX, false);
         m_frtkWindow.emplace_back(m_leftPanel);
 
         m_MainTB = createMainToolbar();
         m_MainTB->parent(this);
         m_frtkWindow.emplace_back(m_MainTB);
+
+        m_toolsTB = createToolsToolbar();
+        m_toolsTB->parent(this);
+        m_frtkWindow.emplace_back(m_toolsTB);
 
         m_selectionTB = createSelectionToolbar();
         m_selectionTB->parent(this);
@@ -544,8 +547,7 @@ namespace FR {
         SetupLight(modelview, lights);
     }
     void Fr_Window::Render(RenderInfo& info)
-    {
-    }
+    {}
     NVGcontext* Fr_Window::getnvgContext(void)
     {
         return m_nvgContext;

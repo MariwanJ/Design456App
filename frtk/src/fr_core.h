@@ -372,6 +372,7 @@ namespace FR {
         FRTK_ROUND_BUTTON,
         FRTK_TOGGLE_ROUND_BUTTON,
         FRTK_TOGGLE_LIGHT_BUTTON,
+        FRTK_POPUP_OPTION_BUTTON,
 
         FRTK_LABEL,
         //input widgets

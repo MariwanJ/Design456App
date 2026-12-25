@@ -55,6 +55,8 @@ namespace FR {
 // VERY IMPORTANT ! Standard Toolbar height, icon size, font size for toolbars is here
 #define FRTK_ICON_SIZE  ImVec2(32.0f,32.0f)   //<---- We should change this to 24
 #define FRTK_TOOLBAR_HEIGHT  36.0f
+#define FRTK_MULTI_TOOLBAR_HEIGHT   32.0 * 3.0f + 4.0f // Max 3 rows of buttons.
+
 /*  This is the best size as it is used by FreeCAD and
     many other software, we define only height
     as width could be variable */

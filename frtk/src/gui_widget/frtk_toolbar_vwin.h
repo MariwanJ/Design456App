@@ -41,7 +41,7 @@ namespace FR {
         void    dockable(bool val);
         bool    dockable();
         void horizontal(bool val);
-        
+
         virtual void addButton(const std::vector<toolbBTN_t>& btns);
         virtual int removeButton(const std::string & name);
         virtual bool dockingBTN(void);
@@ -56,15 +56,15 @@ namespace FR {
         virtual void setLayoutHorizontal();
         virtual void setLayoutVertical();
         virtual int handle(int ev)override;
-        
 
 
 
 
-       virtual void applyDocking(void);
-        
+
+        virtual void applyDocking(void);
+
         bool m_horizontal; //is the toolbar horizontal or vertical??
-        bool m_dockable; 
+        bool m_dockable;
         float m_padding;
         Dim_float_t m_dockingSize;
         FontData_t m_data;

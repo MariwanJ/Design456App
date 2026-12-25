@@ -63,7 +63,6 @@ namespace FR {
     protected:
         Fr_Window(int x, int y, int w, int h, const std::string& label);
 
-
     public:
         void RenderAxisGizmo(void);
 
@@ -222,6 +221,7 @@ namespace FR {
         void mainToolbar_callback(size_t index, void* data = nullptr);
         void toolsToolbar_callback(size_t index, void* data = nullptr);
         void selectionToolbar_callback(size_t index, void* data = nullptr);
+
         int imgui_menu();
 
         int createGLFWwindow();
@@ -274,7 +274,7 @@ namespace FR {
         void mnuEditPaste(void* Data);
 
         void mnuDrawLine_cb(void* Data);
-        void activateTranslationAt(SceneItemStruct& item, dimPos_float_t pos ={0.0f , 0.0f});
+        void activateTranslationAt(SceneItemStruct& item, dimPos_float_t pos = { 0.0f , 0.0f });
         bool m_showGizmo;
         dimSize_float_t m_gizmoTranslationPos;
         /**
