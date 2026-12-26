@@ -50,6 +50,8 @@
 #include <gui_widget/frtk_toolbar_vwin.h>
 #include <gui_widget/examples/tab_widget_show.h>
 
+#include<gui_widget/examples/popup_option_button_demo.h>
+
  /** Fr_Window */
 
   //Remove me later : TODO
@@ -463,6 +465,9 @@ namespace FR {
         //auto bb = runFRTKToolbarDemo();
         //bb->parent(this);
         //m_frtkWindow.emplace_back(bb);
+        auto bb= runPopupOptionButtonDemo();
+        //bb->parent(this);
+        m_frtkWindow.emplace_back(bb);
 
         //This leftPanel should be before toolbars. Since its head is affecting the toolbar : TODO : FIXME
         Dim_float_t dim = { { 0.0f, FRTK_TOOLBAR_HEIGHT + FRTK_MULTI_TOOLBAR_HEIGHT - 4.0f, },{ 400.0f, h() - 28.f } };

@@ -169,12 +169,17 @@ namespace FR {
             FRTK_CORE_FATAL("Could not init NanoVG.");
         init();
     }
+    NVGcontext *Frtk_Window::getContext()
+    {
+        return m_vg;
+    }
+
     int Frtk_Window::render(void) {
         if (m_glfWindow) {
             if (!glfwWindowShouldClose(m_glfWindow)) {
                 // Ensure popup context is current before rendering
                 glfwMakeContextCurrent(m_glfWindow);
-                
+
                 int winWidth, winHeight;
                 glfwGetFramebufferSize(m_glfWindow, &winWidth, &winHeight);
                 glViewport(0, 0, winWidth, winHeight);
@@ -184,7 +189,7 @@ namespace FR {
                 draw();
                 nvgEndFrame(m_vg);
                 glfwSwapBuffers(m_glfWindow);
-                
+
                 // DO NOT call glfwPollEvents() here!
                 // The popup should not process events independently.
                 // All events should be handled by the main window's event loop.

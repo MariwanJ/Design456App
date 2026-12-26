@@ -50,12 +50,10 @@ namespace FR {
 
     std::shared_ptr<Frtk_Vwin> runPopupOptionButtonDemo() {
         // Create the main window
-        auto window = std::make_shared<Frtk_Vwin>(100.0f, 50.0f, 600.0f, 500.0f,
-                                                  "Popup Option Button Demo", FRTK_UP_BOX);
+        auto window = std::make_shared<Frtk_Vwin>(500.0f, 60.0f, 600.0f, 500.0f, "Popup Option Button Demo", FRTK_UP_BOX);
 
         // Create a group widget to hold our controls
-        auto group = std::make_shared<Frtk_GrpWidget>(window->getContext(), 50.0f, 80.0f, 500.0f, 400.0f,
-                                                      "Grid Size Options", FRTK_NO_BOX);
+        auto group = std::make_shared<Frtk_GrpWidget>(window->getContext(), 50.0f, 80.0f, 500.0f, 400.0f, "Grid Size Options", FRTK_NO_BOX);
         group->parent(window.get());
 
         // Define the grid size options (similar to the image shown)
@@ -85,9 +83,7 @@ namespace FR {
         };
 
         // Create the popup option button
-        auto popupButton = std::make_shared<Frtk_PopupOptionButton>(
-            window->getContext(), 50.0f, 150.0f, 200.0f, 30.0f, "Grid Size"
-        );
+        auto popupButton = std::make_shared<Frtk_PopupOptionButton>(window->getContext(), 50.0f, 150.0f, 200.0f, 30.0f, "Grid Size");
         popupButton->parent(window.get());
 
         // Set the options
@@ -100,24 +96,20 @@ namespace FR {
         group->addChild(popupButton);
 
         // Add some info labels
-        auto infoLabel = std::make_shared<Frtk_Box>(50.0f, 200.0f, 500.0f, 100.0f,
-                                                    "Selected Grid Size", FRTK_NO_BOX);
+        auto infoLabel = std::make_shared<Frtk_Box>(window->getContext(),50.0f, 200.0f, 500.0f, 100.0f, "Selected Grid Size", FRTK_NO_BOX);
         infoLabel->parent(window.get());
         infoLabel->bkg_color(glm::vec4(0.9f, 0.9f, 0.9f, 1.0f));
 
         // Add a regular button to show it works
-        auto regularButton = std::make_shared<Frtk_Button>(50.0f, 320.0f, 150.0f, 40.0f,
-                                                           "Regular Button", FRTK_UP_BOX);
+        auto regularButton = std::make_shared<Frtk_Button>(window->getContext(),50.0f, 320.0f, 150.0f, 40.0f, "Regular Button", FRTK_UP_BOX);
         regularButton->parent(window.get());
 
         // Add a help button
-        auto helpButton = std::make_shared<Frtk_Button>(220.0f, 320.0f, 100.0f, 40.0f,
-                                                        "Help", FRTK_UP_BOX);
+        auto helpButton = std::make_shared<Frtk_Button>(window->getContext(), 220.0f, 320.0f, 100.0f, 40.0f, "Help", FRTK_UP_BOX);
         helpButton->parent(window.get());
 
         // Add a reset button
-        auto resetButton = std::make_shared<Frtk_Button>(340.0f, 320.0f, 100.0f, 40.0f,
-                                                         "Reset", FRTK_UP_BOX);
+        auto resetButton = std::make_shared<Frtk_Button>(window->getContext(),340.0f, 320.0f, 100.0f, 40.0f, "Reset", FRTK_UP_BOX);
         resetButton->parent(window.get());
 
         // Add to group

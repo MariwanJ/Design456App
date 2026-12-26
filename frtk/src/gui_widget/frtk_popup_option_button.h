@@ -36,14 +36,14 @@
 #define FRTK_POPUP_OPTION_BUTTON_H
 
 #include <frtk.h>
-#include <gui_widget/frtk_widget.h>
+#include <gui_widget/frtk_button.h>
 #include <gui_widget/frtk_draw.h>
 
 namespace FR {
 
     // Popup Option Button - Shows a list of option buttons when clicked
     // Similar to the grid size selector shown in the image
-    class FRTK_API Frtk_PopupOptionButton : public Frtk_Widget {
+    class FRTK_API Frtk_PopupOptionButton : public Frtk_Button {
     public:
         // Constructor
         Frtk_PopupOptionButton(NVGcontext* vg, float x, float y, float w, float h, std::string label = "Options", BOX_TYPE b = FRTK_NO_BOX);

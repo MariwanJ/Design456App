@@ -41,7 +41,7 @@ namespace FR {
 
     // Constructor
     Frtk_PopupOptionButton::Frtk_PopupOptionButton(NVGcontext* vg, float x, float y, float w, float h, std::string label, BOX_TYPE b)
-        : Frtk_Widget(x, y, w, h, label, b),
+        : Frtk_Button(vg, x, y, w, h, label, b),
           m_selectedValue(0.0f),
           m_selectedLabel(""),
           m_popupVisible(false),
@@ -50,12 +50,12 @@ namespace FR {
           m_lastPopupMouseY(0),
           m_popupWindow(nullptr)
     {
+        FRTK_CORE_APP_ASSERT(vg != NULL);
         m_wdgType = FRTK_POPUP_OPTION_BUTTON;
         m_color = glm::vec4(FR_LIGHT_GRAY);
         m_bkg_color = glm::vec4(FR_WHITE);
         m_cantake_focus = true;
         m_popupVisible = false;
-        m_vg = vg;
     }
 
     // Destructor
@@ -121,9 +121,31 @@ namespace FR {
             m_popupWindow = new Frtk_Window(popupX, popupY, 120, 200, "Options", FRTK_ROUND_UP_BOX);
             m_popupWindow->setlinkToMain(m_linkToMainWindow.get());
 
+            // Show the popup window first to initialize its context
+            m_popupWindow->show();
+
+            // Now create and add option buttons to the popup window
+            float optionHeight = 22.0f;
+            float startY = popupY + 10.0f;
+            float optionW = 100.0f; // Leave some padding
+
+            for (size_t i = 0; i < m_options.size(); i++) {
+                float optionX = popupX + 10.0f;
+                float optionY = startY + i * optionHeight;
+                float optionW_actual = optionW;
+                float optionH = optionHeight;
+
+                // Check if this option is selected
+                bool isSelected = (std::abs(m_options[i].second - m_selectedValue) < 0.001f);
+
+                // Create and add option button to popup window using the popup window's context
+                auto optionButton = std::make_shared<Frtk_Button>( m_popupWindow->getContext(), optionX, optionY, optionW_actual, optionH, m_options[i].first, FRTK_NO_BOX );
+                optionButton->value(isSelected ? 1 : 0);
+                m_popupWindow->addChild(optionButton);
+            }
+
         }
 
-        m_popupWindow->show();
         m_popupVisible = true;
     }
 
@@ -163,18 +185,19 @@ namespace FR {
         if (!m_visible) return;
 
         // Draw background
-        drawFilledRect(m_vg, { { m_x, m_y }, { m_w, m_h } }, 0.0f, FRTK_THIN_BORDER,
-                       glmToNVG(m_bkg_color), glmToNVG(glm::vec4(FR_DARK_SHADOW)), true);
+        drawFilledRect(m_vg, { { m_x, m_y }, { m_w, m_h } }, 0.0f, FRTK_THIN_BORDER, glmToNVG(m_bkg_color), glmToNVG(glm::vec4(FR_DARK_SHADOW)), true);
 
         // Draw border
-        drawLineWithState(m_vg, { { m_x, m_y }, { m_w, m_h } }, FRTK_THIN_BORDER,
-                         glmToNVG(m_borderColor), glmToNVG(glm::vec4(FR_DARK_SHADOW)), true);
+        drawLineWithState(m_vg, { { m_x, m_y }, { m_w, m_h } }, FRTK_THIN_BORDER, glmToNVG(m_borderColor), glmToNVG(glm::vec4(FR_DARK_SHADOW)), true);
 
         // Draw label
         drawLabel();
 
         // Draw focus indicator
         draw_focus();
+
+        // Draw popup window if visible
+        drawPopupWindow();
 
         // Draw popup indicator (small arrow)
         if (m_popupVisible) {
@@ -194,18 +217,14 @@ namespace FR {
     // Draw the label
     void Frtk_PopupOptionButton::drawLabel()
     {
-        // Draw the selected value
-        nvgFontSize(m_vg, m_font.fontSize);
-        nvgFontFace(m_vg, m_font.fName.c_str());
-        nvgTextAlign(m_vg, NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE);
-        nvgFillColor(m_vg, m_font.forgColor);
-
+        // Draw the selected value - use the font settings from applyStyle()
         std::string displayValue = m_selectedLabel;
         if (displayValue.empty()) {
             displayValue = "Select";
         }
 
-        nvgText(m_vg, 0.0f, 0.0f, displayValue.c_str(), nullptr);
+        // Draw text centered on the button using the font settings already set by applyStyle()
+        nvgText(m_vg, m_x + m_w * 0.5f, m_y + m_h * 0.5f, displayValue.c_str(), nullptr);
     }
 
     // Handle events
@@ -243,60 +262,30 @@ namespace FR {
             }
             return 1;
         }
-
         return 0;
     }
 
     // Draw the popup window
     void Frtk_PopupOptionButton::drawPopupWindow()
     {
-        if (!m_popupVisible || m_popupWindow == nullptr) return;
-
-        float popupX = m_popupWindow->x();
-        float popupY = m_popupWindow->y();
-        float popupW = m_popupWindow->w();
-        float popupH = m_popupWindow->h();
-
-        // Draw background
-        drawFilledRect(m_vg, { { popupX, popupY }, { popupW, popupH } }, 0.0f, FRTK_ROUND_UP_BOX,
-                       glmToNVG(glm::vec4(FR_WHITE)), glmToNVG(glm::vec4(FR_DARK_SHADOW)), true);
-
-        // Draw border
-        drawLineWithState(m_vg, { { popupX, popupY }, { popupW, popupH } }, FRTK_THIN_BORDER,
-                         glmToNVG(glm::vec4(FR_LIGHT_GRAY)), glmToNVG(glm::vec4(FR_DARK_SHADOW)), true);
-
-        // Draw option buttons
-        float optionHeight = 22.0f;
-        float startY = popupY + 10.0f;
-        float optionW = popupW - 20.0f; // Leave some padding
-
-        for (size_t i = 0; i < m_options.size(); i++) {
-            float optionX = popupX + 10.0f;
-            float optionY = startY + i * optionHeight;
-            float optionW_actual = popupW - 20.0f;
-            float optionH = optionHeight;
-
-            // Check if this option is selected
-            bool isSelected = (std::abs(m_options[i].second - m_selectedValue) < 0.001f);
-
-            // Draw option button
-            drawOptionButton(m_vg, optionX, optionY, optionW_actual, optionH,
-                            m_options[i].first, m_options[i].second, isSelected, false);
-        }
+        // The popup window is drawn by its own draw() method in Frtk_Window
+        // This method is only called for visual effects on the main window
+        (void)m_popupVisible;
+        (void)m_popupWindow;
     }
 
     // Draw a single option button
     void Frtk_PopupOptionButton::drawOptionButton(NVGcontext* vg, float x, float y, float w, float h,
                                                   const std::string& label, float value, bool isSelected, bool isHovered)
     {
-        // Background color
+        // Background color - use darker colors to be visible on light gray popup
         NVGcolor bgColor;
         if (isSelected) {
-            bgColor = nvgRGBAf(0.9f, 0.9f, 0.9f, 1.0f); // Light gray for selected
+            bgColor = nvgRGBAf(0.7f, 0.7f, 0.7f, 1.0f); // Darker gray for selected
         } else if (isHovered) {
-            bgColor = nvgRGBAf(0.85f, 0.85f, 0.85f, 1.0f); // Slightly darker for hover
+            bgColor = nvgRGBAf(0.65f, 0.65f, 0.65f, 1.0f); // Even darker for hover
         } else {
-            bgColor = nvgRGBAf(1.0f, 1.0f, 1.0f, 1.0f); // White for normal
+            bgColor = nvgRGBAf(0.6f, 0.6f, 0.6f, 1.0f); // Dark gray for normal
         }
 
         // Draw background
@@ -315,10 +304,13 @@ namespace FR {
         nvgTextAlign(vg, NVG_ALIGN_LEFT | NVG_ALIGN_MIDDLE);
         nvgFillColor(vg, nvgRGBAf(0.0f, 0.0f, 0.0f, 1.0f));
         float bounds[4];
-        float textWidth = nvgTextBounds(vg, 0.0f, 0.0f, label.c_str(), nullptr, bounds);
+        nvgText(vg, x + 5.0f, y + h * 0.5f, label.c_str(), nullptr);
+        nvgTextBounds(vg, x + 5.0f, y + h * 0.5f, label.c_str(), nullptr, bounds);
+        float textWidth = bounds[2] - bounds[0];
         float textX = x + 5.0f;
         float textY = y + h * 0.5f;
 
+        // Draw text again to ensure it renders
         nvgText(vg, textX, textY, label.c_str(), nullptr);
 
         // Draw value indicator (color bar)

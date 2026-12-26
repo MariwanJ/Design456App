@@ -230,7 +230,7 @@ namespace FR {
         virtual bool set_child_focus(Frtk_Widget* w = nullptr);
         void do_callback();
         virtual void parent_changed();
-        //TODO : Change this to a safer impl. And then remove the custome variable in Frtk_Tree_Item with this one.2026-03-29
+        //TODO : Change this to a safer impl. And then remove the custom variable in Frtk_Tree_Item with this one.2026-03-29
         Frtk_Widget* m_parent = nullptr;
 
         FRTK_PICTXT_STYLE m_cellStyle;

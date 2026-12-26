@@ -51,7 +51,6 @@ namespace FR {
         virtual void drawBox(BOX_TYPE t, glm::vec4 c) override;
         virtual void drawBox(BOX_TYPE t, float X, float Y, float W, float H, glm::vec4 c) override;
 
-        int send_event(Frtk_Widget& w, int ev);
 
         virtual int findIndex(const std::shared_ptr<Frtk_Widget>& w) const;
         virtual std::shared_ptr<Frtk_Widget>  getChildAt(size_t index);
@@ -76,12 +75,16 @@ namespace FR {
         virtual void clearFocusAll() override;
         virtual bool hasChildren() override;
 
+        //Send event to children
+        int send_event(Frtk_Widget& w, int ev);
+
     protected:
         virtual void parent_changed() override;
         Frtk_BaseWin* getParentWindow();
         virtual void draw()  override;
         Frtk_Widget* getTopMouseOverChild();
         virtual int handle(int ev) override;
+
         dimPos_float_t mainGui() const override;
         std::vector<std::shared_ptr<Frtk_Widget>> m_children;
         Frtk_Widget* m_childFocus;  //keep track of focused widget

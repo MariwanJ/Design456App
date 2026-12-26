@@ -63,6 +63,7 @@ namespace FR {
 
         static Fr_InputEvent_t m_sysEvents;
         virtual void show();        //MUST be overridden to create other type of glfw windows
+        virtual NVGcontext* getContext(void) override;
 
     protected:
         screenDim_t glfDim;
