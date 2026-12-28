@@ -40,13 +40,12 @@
 #include <gui_widget/frtk_draw.h>
 
 namespace FR {
-
     // Popup Option Button - Shows a list of option buttons when clicked
     // Similar to the grid size selector shown in the image
     class FRTK_API Frtk_PopupOptionButton : public Frtk_Button {
     public:
         // Constructor
-        Frtk_PopupOptionButton(NVGcontext* vg, float x, float y, float w, float h, std::string label = "Options", BOX_TYPE b = FRTK_NO_BOX);
+        Frtk_PopupOptionButton(NVGcontext* vg, float x, float y, float w, float h, std::string label = "Options", BOX_TYPE b = FRTK_UP_BOX);
 
         virtual  ~Frtk_PopupOptionButton();
 
@@ -55,14 +54,13 @@ namespace FR {
 
         // Get the selected value
         float getValue() const;
+        void setValue(size_t ind);
 
         // Get the selected label
         const std::string& getSelectedLabel() const;
 
         // Set a callback when an option is selected
         void setCallback(Callback cb);
-
-        Frtk_PopupOptionButton& getThis();
 
         // Show the popup
         void showPopup();
@@ -80,7 +78,7 @@ namespace FR {
     protected:
         virtual void draw() override;
         virtual int handle(int e) override;
-        virtual void drawLabel() override;
+//        virtual void drawLabel() override;
 
     private:
         // Draw the popup window with option buttons
@@ -88,23 +86,22 @@ namespace FR {
 
         // Draw a single option button
         void drawOptionButton(NVGcontext* vg, float x, float y, float w, float h,
-                             const std::string& label, float value, bool isSelected, bool isHovered);
+                              const std::string& label, float value, bool isSelected, bool isHovered);
 
         // Handle popup window events
         int handlePopupEvents(int e);
 
         // Data members
+        float m_optionBTNheight;
         std::vector<std::pair<std::string, float>> m_options;
-        float m_selectedValue;
-        std::string m_selectedLabel;
+        size_t m_selectedValue;
         bool m_popupVisible;
         bool m_isHovered;
         int m_lastPopupMouseX;
         int m_lastPopupMouseY;
-        Frtk_Window* m_popupWindow;
+        std::shared_ptr<Frtk_Vwin> m_popupWindow;
         Callback m_popupCallback;
     };
-
 }
 
 #endif // FRTK_POPUP_OPTION_BUTTON_H

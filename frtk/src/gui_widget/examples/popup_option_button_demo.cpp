@@ -50,7 +50,7 @@ namespace FR {
 
     std::shared_ptr<Frtk_Vwin> runPopupOptionButtonDemo() {
         // Create the main window
-        auto window = std::make_shared<Frtk_Vwin>(500.0f, 60.0f, 600.0f, 500.0f, "Popup Option Button Demo", FRTK_UP_BOX);
+        auto window = std::make_shared<Frtk_Vwin>(600.0f, 160.0f, 600.0f, 500.0f, "Popup Option Button Demo", FRTK_UP_BOX);
 
         // Create a group widget to hold our controls
         auto group = std::make_shared<Frtk_GrpWidget>(window->getContext(), 50.0f, 80.0f, 500.0f, 400.0f, "Grid Size Options", FRTK_NO_BOX);
@@ -58,28 +58,28 @@ namespace FR {
 
         // Define the grid size options (similar to the image shown)
         std::vector<std::pair<std::string, float>> gridOptions = {
-            { "Grid0.10mm", 0.1f },
-            { "Grid0.50mm", 0.5f },
-            { "Grid1.0mm", 1.0f },
-            { "Grid2.0mm", 2.0f },
-            { "Grid3.0mm", 3.0f },
-            { "Grid4.0mm", 4.0f },
-            { "Grid5.0mm", 5.0f },
-            { "Grid6.0mm", 6.0f },
-            { "Grid7.0mm", 7.0f },
-            { "Grid8.0mm", 8.0f },
-            { "Grid9.0mm", 9.0f },
-            { "Grid10.0mm", 10.0f },
-            { "Grid15.0mm", 15.0f },
-            { "Grid20.0mm", 20.0f },
-            { "Grid30.0mm", 30.0f },
-            { "Grid40.0mm", 40.0f },
-            { "Grid50.0mm", 50.0f },
-            { "Grid60.0mm", 60.0f },
-            { "Grid70.0mm", 70.0f },
-            { "Grid80.0mm", 80.0f },
-            { "Grid90.0mm", 90.0f },
-            { "Grid100.0mm", 100.0f }
+            { "0.10mm", 0.1f },
+            { "0.50mm", 0.5f },
+            { "1.0mm", 1.0f },
+            { "2.0mm", 2.0f },
+            { "3.0mm", 3.0f },
+            { "4.0mm", 4.0f },
+            { "5.0mm", 5.0f },
+            { "6.0mm", 6.0f },
+            { "7.0mm", 7.0f },
+            { "8.0mm", 8.0f },
+            { "9.0mm", 9.0f },
+            { "10.0mm", 10.0f },
+            { "15.0mm", 15.0f },
+            { "20.0mm", 20.0f },
+            { "30.0mm", 30.0f },
+            { "40.0mm", 40.0f },
+            { "50.0mm", 50.0f },
+            { "60.0mm", 60.0f },
+            { "70.0mm", 70.0f },
+            { "80.0mm", 80.0f },
+            { "90.0mm", 90.0f },
+            { "100.0mm", 100.0f }
         };
 
         // Create the popup option button
@@ -96,12 +96,12 @@ namespace FR {
         group->addChild(popupButton);
 
         // Add some info labels
-        auto infoLabel = std::make_shared<Frtk_Box>(window->getContext(),50.0f, 200.0f, 500.0f, 100.0f, "Selected Grid Size", FRTK_NO_BOX);
+        auto infoLabel = std::make_shared<Frtk_Box>(window->getContext(), 50.0f, 200.0f, 500.0f, 100.0f, "Selected Grid Size", FRTK_DOWN_BOX);
         infoLabel->parent(window.get());
         infoLabel->bkg_color(glm::vec4(0.9f, 0.9f, 0.9f, 1.0f));
 
         // Add a regular button to show it works
-        auto regularButton = std::make_shared<Frtk_Button>(window->getContext(),50.0f, 320.0f, 150.0f, 40.0f, "Regular Button", FRTK_UP_BOX);
+        auto regularButton = std::make_shared<Frtk_Button>(window->getContext(), 50.0f, 320.0f, 150.0f, 40.0f, "Regular Button", FRTK_UP_BOX);
         regularButton->parent(window.get());
 
         // Add a help button
@@ -109,7 +109,7 @@ namespace FR {
         helpButton->parent(window.get());
 
         // Add a reset button
-        auto resetButton = std::make_shared<Frtk_Button>(window->getContext(),340.0f, 320.0f, 100.0f, 40.0f, "Reset", FRTK_UP_BOX);
+        auto resetButton = std::make_shared<Frtk_Button>(window->getContext(), 340.0f, 320.0f, 100.0f, 40.0f, "Reset", FRTK_UP_BOX);
         resetButton->parent(window.get());
 
         // Add to group

@@ -95,15 +95,15 @@ namespace FR {
         std::shared_ptr< Frtk_Tree_Item > root = std::dynamic_pointer_cast<Frtk_Tree_Item> (m_modelTree->getChildren()[0]);
         auto children = root->getChildren();
         for (auto wdg : m_linkToMainWindow->activeScene->m_world) {
-            bool found = false; 
+            bool found = false;
             for (size_t i = 0; i < children.size(); ++i) {
                 std::shared_ptr<Frtk_Tree_Item> itempntr = std::dynamic_pointer_cast<Frtk_Tree_Item> (children[i]);
                 FRTK_CORE_INFO("item id {}  wdg id {}", itempntr->id, wdg.id);
                 if(itempntr)
                     if (itempntr->id == wdg.id) {
-                        found = true; 
+                        found = true;
                         break;
-                    }   
+                    }
             }
             if (!found) {
                 if (!(wdg.name == "Sun" || wdg.name == "Grid" || wdg.name == "Axis3D")) {
@@ -118,7 +118,7 @@ namespace FR {
 
     void Frtk_LeftPanel::draw_focus()
     {
-        //Here focus should be drawn in another way. At the moment we do nothing 
+        //Here focus should be drawn in another way. At the moment we do nothing
         //TODO: FIX ME : 2026-06-01
     }
 

@@ -193,6 +193,10 @@ namespace FR {
 
         std::vector<std::shared_ptr<Frtk_Vwin>> m_frtkWindow;
 
+        int removeChild(const std::shared_ptr<Frtk_Vwin> &w);
+        void addChild(std::shared_ptr<Frtk_Vwin> w);
+
+
         std::shared_ptr<Fr_Scene> activeScene;
 
         ImVec4 clear_color;

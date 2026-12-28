@@ -790,4 +790,18 @@ namespace FR {
     float  Fr_Window::menuHeight(void) const {
         return m_menuHeight;
     }
+    int Fr_Window::removeChild(const std::shared_ptr<Frtk_Vwin>& w)
+    {
+        auto it = std::find(m_frtkWindow.begin(), m_frtkWindow.end(), w);
+        if (it == m_frtkWindow.end())
+            return -1;              // not found
+        m_frtkWindow.erase(it);
+        return 0;                   // removed
+    }
+
+    void Fr_Window::addChild(std::shared_ptr<Frtk_Vwin> w)  // by value: caller keeps its pointer
+    {
+        if (w)
+            m_frtkWindow.emplace_back(std::move(w));
+    }
 }

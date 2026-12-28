@@ -37,15 +37,15 @@
 namespace FR {
 #define DOCKING_BTN_SIZE FRTK_TOOLBAR_BUTTON_HEGHT/2
     Frtk_ToolBarVwin::Frtk_ToolBarVwin(float X, float Y, float W, float H, std::string lbl,
-        const std::vector<toolbBTN_t>& tools, bool horizontal, BOX_TYPE b, WIDGTYPE btnType) : Frtk_Vwin(X, Y, W, H, lbl, b, false),
+                                       const std::vector<toolbBTN_t>& tools, bool horizontal, BOX_TYPE b, WIDGTYPE btnType) : Frtk_Vwin(X, Y, W, H, lbl, b, false),
         m_dockable(false), m_padding(1.0f), m_horizontal(horizontal), m_parent(NULL), m_buttonsType(btnType) {
         m_boxType = b;
         init();
         m_wdgType = FRTK_TOOLBARWIN;
         if (m_horizontal)
-            m_dockingSize = { {0.0,0.0},{FRTK_TOOLBAR_BUTTON_HEGHT,FRTK_TOOLBAR_HEIGHT} };
+            m_dockingSize = { { 0.0,0.0 },{ FRTK_TOOLBAR_BUTTON_HEGHT,FRTK_TOOLBAR_HEIGHT } };
         else
-            m_dockingSize = { {0.0,0.0},{FRTK_TOOLBAR_HEIGHT,FRTK_TOOLBAR_BUTTON_HEGHT} };
+            m_dockingSize = { { 0.0,0.0 },{ FRTK_TOOLBAR_HEIGHT,FRTK_TOOLBAR_BUTTON_HEGHT } };
         //Create the buttons
         addButton(tools);
         m_linkTofrtkWindow = this;
@@ -71,15 +71,20 @@ namespace FR {
         Dim_float_t btnDim;
 
         if (m_horizontal)
-            btnDim = { { DOCKING_BTN_SIZE + 1.f, 0.f }, { m_dockingSize.size.w , m_dockingSize.size.h } };
+            btnDim = { { DOCKING_BTN_SIZE + 1.f, 0.f },{ m_dockingSize.size.w , m_dockingSize.size.h } };
         else
             btnDim = { { 0.f,FRTK_TOOLBAR_BUTTON_HEGHT + 1.f },{ m_dockingSize.size.w,m_dockingSize.size.h } };
 
         //Make sure that the toolbar has a correct dimension, user MUST make sure the dimension is correct
-        if (m_horizontal)
-            FRTK_CORE_APP_ASSERT((m_w) >= ((float)btns.size() * FRTK_TOOLBAR_HEIGHT));
-        else
-            FRTK_CORE_APP_ASSERT((m_h) >= ((float)btns.size() * FRTK_TOOLBAR_HEIGHT));
+        // TODO : I Cannot have this longer, as inheriting the class,
+        //  will always run this even if it is not required. we need a better solution
+        //  FIXME: 2026-12-27
+
+        //if (m_horizontal)
+        //    FRTK_CORE_APP_ASSERT((m_w) >= ((float)btns.size() * FRTK_TOOLBAR_HEIGHT));
+        //else
+        //    FRTK_CORE_APP_ASSERT((m_h) >= ((float)btns.size() * FRTK_TOOLBAR_HEIGHT));
+
         bool first = false;
         for (const auto& item : btns) {
             std::shared_ptr<Frtk_Button> btn;

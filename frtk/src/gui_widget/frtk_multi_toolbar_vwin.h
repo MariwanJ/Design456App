@@ -39,5 +39,6 @@ namespace FR {
         Frtk_MultiToolBarVwin(float, float Y, float W, float H, std::string lbl, const std::vector<toolbBTN_t>& tools = {}, bool horizontal = true, BOX_TYPE b = FRTK_UP_BOX, WIDGTYPE btnType = FRTK_TOOLBAR_BUTTON);
         virtual void addButton(const std::vector<toolbBTN_t>& btns) override;
     };
+
 }
 #endif // FRTK_MULTI_TOOLBAR_VWIN_H

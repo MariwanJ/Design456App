@@ -239,6 +239,8 @@ namespace FR {
             m_guiWindow->handle(events); /* we don't care about the results,
                                           forward all events to container widget */
         }
+        if (!m_hasHeader && Header_clicked())
+            return 0; //We should never consume an event when header is not visible but the click was on the area
         return result;
     }
 
