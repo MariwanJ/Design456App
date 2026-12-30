@@ -29,13 +29,13 @@
 //  Author :Mariwan Jalal    mariwan.jalal@gmail.com
 //
 
-#ifndef POPUP_OPTION_BUTTON_DEMO_H
-#define POPUP_OPTION_BUTTON_DEMO_H
+#ifndef COMBO_LISTBOX_BUTTON_DEMO_H
+#define COMBO_LISTBOX_BUTTON_DEMO_H
 
 #include <gui_widget/frtk_vwin.h>
 
 namespace FR {
-    std::shared_ptr<Frtk_Vwin> runPopupOptionButtonDemo();
+    std::shared_ptr<Frtk_Vwin> runCombo_Listbox_Demo();
 }
 
-#endif // POPUP_OPTION_BUTTON_DEMO_H
+#endif // COMBO_LISTBOX_BUTTON_DEMO_H

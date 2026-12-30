@@ -143,7 +143,11 @@ namespace FR {
     int Frtk_GrpWidget::remove_child_at(size_t index) {
         if (index > m_children.size())
             return -1;
+        auto removed = m_children[index];
         m_children.erase(m_children.begin() + index);
+        // Clear keyboardOwner if it points to the removed widget
+        if (g_focusedWdgt.keyboardOwner == removed.get())
+            g_focusedWdgt.keyboardOwner = nullptr;
         return 0;
     }
     const std::vector<std::shared_ptr<Frtk_Widget>>& Frtk_GrpWidget::getChildren() const {
@@ -154,12 +158,28 @@ namespace FR {
         auto it = std::find(m_children.begin(), m_children.end(), wdg);
         if (it != m_children.end()) {
             m_children.erase(it);
+            // Clear keyboardOwner if it points to the removed widget
+            if (g_focusedWdgt.keyboardOwner == wdg.get())
+                g_focusedWdgt.keyboardOwner = nullptr;
             return 0;
         }
         return -1;
     }
 
     void Frtk_GrpWidget::remove_all() {
+        // Clear keyboardOwner if any child was the keyboardOwner
+        if (!m_children.empty()) {
+            // Check if keyboardOwner is still in the children list
+            bool found = false;
+            for (auto& child : m_children) {
+                if (g_focusedWdgt.keyboardOwner == child.get()) {
+                    found = true;
+                    break;
+                }
+            }
+            if (found)
+                g_focusedWdgt.keyboardOwner = nullptr;
+        }
         m_children.clear();
     }
     void Frtk_GrpWidget::disable()
@@ -183,12 +203,15 @@ namespace FR {
     }
 
     bool Frtk_GrpWidget::restore_focus() {
-        if (m_childFocus) {
+        if (m_childFocus && m_childFocus->parent() == this) {
             if (m_childFocus->take_focus()) {
                 return true;
             }
         }
         for (auto& wdg : m_children) {
+            // Skip if widget is no longer a child of this group
+            if (wdg->parent() != this)
+                continue;
             if (wdg->take_focus()) return true;
         }
         return false;
@@ -235,14 +258,15 @@ namespace FR {
             if (candidate->m_wdgType == FRTK_GROUP) {
                 Frtk_GrpWidget* group = static_cast<Frtk_GrpWidget*>(candidate);
                 Frtk_Widget* nested = group->first_focusable_widget();
-                if (nested && nested->take_focus()) {
+                if (nested && nested->parent() == this && nested->take_focus()) {
                     m_childFocus = nested;
                     return true;
                 }
             }
             else {
                 // child widget -> try to focus
-                if (candidate->take_focus()) {
+                // Skip if candidate is no longer a child of this group
+                if (candidate->parent() == this && candidate->take_focus()) {
                     m_childFocus = candidate;
                     return true;
                 }
@@ -255,12 +279,15 @@ namespace FR {
         for (auto& child : m_children) {
             Frtk_Widget* w = child.get();
 
+            // Skip if widget is no longer a child of this group
+            if (w->parent() != this)
+                continue;
             if (w->can_focus()) return w;
 
             if (w->m_wdgType == FRTK_GROUP) {
                 Frtk_GrpWidget* group = static_cast<Frtk_GrpWidget*>(w);
                 Frtk_Widget* nested = group->first_focusable_widget();
-                if (nested) return nested;
+                if (nested && nested->parent() == this) return nested;
             }
         }
         return nullptr;
@@ -269,8 +296,11 @@ namespace FR {
     void Frtk_GrpWidget::lose_focus() {
         // Called when widget loses focus
         // Group keeps m_savedFocus pointing to last focused child
-        if (m_parent)
-            m_parent->set_child_focus(g_focusedWdgt.prev);
+        if (m_parent) {
+            // Only set child focus if the widget is still a valid child
+            if (g_focusedWdgt.prev && g_focusedWdgt.prev->parent() == this)
+                m_parent->set_child_focus(g_focusedWdgt.prev);
+        }
         g_focusedWdgt.prev = g_focusedWdgt.current;
         //g_focusedWdgt.current = nullptr;
         m_has_focus = false;
@@ -355,22 +385,31 @@ namespace FR {
             switch (navkey()) {
             case GLFW_KEY_LEFT:
             case GLFW_KEY_UP:
-                for (auto it = m_children.rbegin(); it != m_children.rend(); ++it)
-                    if ((*it)->take_focus()) return 1;
+                for (auto it = m_children.rbegin(); it != m_children.rend(); ++it) {
+                    auto& w = *it;
+                    // Skip if widget is no longer a child of this group
+                    if (w->parent() != this)
+                        continue;
+                    if (w->take_focus()) return 1;
+                }
                 break;
 
             case GLFW_KEY_RIGHT:
             case GLFW_KEY_DOWN:
             default:
-                for (auto& w : m_children)
+                for (auto& w : m_children) {
+                    // Skip if widget is no longer a child of this group
+                    if (w->parent() != this)
+                        continue;
                     if (w->take_focus()) return 1;
+                }
                 break;
             }
             return 0;
         }
 
         if (ev == FR_UNFOCUS) {
-            if (m_childFocus)
+            if (m_childFocus && m_childFocus->parent() == this)
                 m_childFocus->handle(FR_UNFOCUS);
             m_childFocus = nullptr;
             return 0;
@@ -412,12 +451,12 @@ namespace FR {
                     Frtk_Widget* newWdg = actWdg;
                     Frtk_Widget* oldWdg = g_focusedWdgt.g_underMouse;
                     if (newWdg != oldWdg) {
-                        if (oldWdg) {
+                        if (oldWdg && oldWdg->parent() == this) {
                             oldWdg->clear_BelowMouse();
                             send_event(*oldWdg, FR_LEAVE);
                         }
                         g_focusedWdgt.g_underMouse = newWdg;
-                        if (newWdg) {
+                        if (newWdg && newWdg->parent() == this) {
                             newWdg->set_BelowMouse();
                             send_event(*newWdg, FR_ENTER);
                         }
@@ -430,6 +469,9 @@ namespace FR {
     for (auto it = m_children.rbegin(); it != m_children.rend(); ++it) {
         auto& w = *it;
 
+        // Skip if widget is no longer a child of this group
+        if (w->parent() != this)
+            continue;
         if (!w->visible() || !w->active())
             continue;
         bool test_drag = (ev == FR_LEFT_DRAG_MOVE ||

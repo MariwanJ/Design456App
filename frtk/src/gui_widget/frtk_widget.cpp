@@ -162,8 +162,11 @@ namespace FR {
     void Frtk_Widget::lose_focus() {
         // Called when widget loses focus
         // Group keeps m_savedFocus pointing to last focused child
-        if (m_parent)
-            m_parent->set_child_focus(g_focusedWdgt.prev);
+        if (m_parent) {
+            // Only set child focus if the widget is still a valid child
+            if (g_focusedWdgt.prev && g_focusedWdgt.prev->parent() == this)
+                m_parent->set_child_focus(g_focusedWdgt.prev);
+        }
 
         g_focusedWdgt.prev = g_focusedWdgt.current;
        // g_focusedWdgt.current = nullptr;
@@ -178,12 +181,16 @@ namespace FR {
             return true;
 
         // Clear previous focus
-        if (g_focusedWdgt.current) {
+        if (g_focusedWdgt.current && g_focusedWdgt.current->parent() != nullptr) {
             g_focusedWdgt.current->lose_focus();
         }
         g_focusedWdgt.prev = g_focusedWdgt.current;
         g_focusedWdgt.current = this;
         m_has_focus = true;
+
+        // Clear keyboardOwner if it points to an invalid widget
+        if (g_focusedWdgt.keyboardOwner && g_focusedWdgt.keyboardOwner->parent() == nullptr)
+            g_focusedWdgt.keyboardOwner = nullptr;
 
         if (m_parent && m_parent->m_wdgType == FRTK_GROUP)
             m_parent->set_child_focus(this);

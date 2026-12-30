@@ -50,7 +50,7 @@
 #include <gui_widget/frtk_toolbar_vwin.h>
 #include <gui_widget/examples/tab_widget_show.h>
 
-#include<gui_widget/examples/popup_option_button_demo.h>
+#include<gui_widget/examples/combo_listbox_demo.h>
 
  /** Fr_Window */
 
@@ -465,7 +465,7 @@ namespace FR {
         //auto bb = runFRTKToolbarDemo();
         //bb->parent(this);
         //m_frtkWindow.emplace_back(bb);
-        auto bb= runPopupOptionButtonDemo();
+        auto bb= runCombo_Listbox_Demo();
         //bb->parent(this);
         m_frtkWindow.emplace_back(bb);
 
@@ -681,7 +681,7 @@ namespace FR {
                         int action = ek.lastKAction;
 
                         if (action == GLFW_PRESS) {
-                            if (g_focusedWdgt.current &&
+                            if (g_focusedWdgt.current && g_focusedWdgt.keyboardOwner &&
                                 g_focusedWdgt.keyboardOwner->m_guiWindow->send_event(*g_focusedWdgt.current, FR_KEYBOARD) == 1)
                             {
                                 return 1; // consumed by the widget
@@ -715,22 +715,24 @@ namespace FR {
                                 }
                                 else {
                                     // No focused widget -> pick first focus-able child
-                                    if (g_focusedWdgt.keyboardOwner->m_guiWindow->navigate_focus(key))
-                                        next = g_focusedWdgt.keyboardOwner->m_guiWindow->focusedChild();
+                                    if (g_focusedWdgt.keyboardOwner && g_focusedWdgt.keyboardOwner->parent() != nullptr)
+                                        if (g_focusedWdgt.keyboardOwner->m_guiWindow->navigate_focus(key))
+                                            next = g_focusedWdgt.keyboardOwner->m_guiWindow->focusedChild();
                                 }
 
                                 if (next) {
                                     g_focusedWdgt.prev = g_focusedWdgt.current;
                                     g_focusedWdgt.current = next;
                                     // notify the widget it gained focus
-                                    g_focusedWdgt.keyboardOwner->m_guiWindow->send_event(*next, FR_FOCUS);
+                                    if (g_focusedWdgt.keyboardOwner && g_focusedWdgt.keyboardOwner->parent() != nullptr)
+                                        g_focusedWdgt.keyboardOwner->m_guiWindow->send_event(*next, FR_FOCUS);
                                 }
                                 return 1; // event consumed
                             }
 
                             default:
                                 // Other keys -> forward to focused widget if any
-                                if (g_focusedWdgt.current) {
+                                if (g_focusedWdgt.current && g_focusedWdgt.keyboardOwner && g_focusedWdgt.current->parent() == g_focusedWdgt.keyboardOwner) {
                                     g_focusedWdgt.keyboardOwner->m_guiWindow->send_event(*g_focusedWdgt.current, FR_KEYBOARD);
                                     return 1;
                                 }
@@ -742,8 +744,16 @@ namespace FR {
         }
         //at the end, we should forward the events
         if (g_focusedWdgt.keyboardOwner) {
-            if (g_focusedWdgt.keyboardOwner->handle(events)) {
-                return 1; //consumed.
+            // Check if keyboardOwner is still valid (still a child of its parent)
+            auto parent = g_focusedWdgt.keyboardOwner->parent();
+            if (parent != nullptr) {
+                // Check if widget is still a valid child by verifying parent pointer
+                // If the widget was removed, its parent() would be nullptr or point to wrong parent
+                if (g_focusedWdgt.keyboardOwner->parent() == parent) {
+                    if (g_focusedWdgt.keyboardOwner->handle(events)) {
+                        return 1; //consumed.
+                    }
+                }
             }
         }
         //SCENE PART
@@ -796,6 +806,9 @@ namespace FR {
         if (it == m_frtkWindow.end())
             return -1;              // not found
         m_frtkWindow.erase(it);
+        // Clear keyboardOwner if it points to the removed window
+        if (g_focusedWdgt.keyboardOwner == w.get())
+            g_focusedWdgt.keyboardOwner = nullptr;
         return 0;                   // removed
     }
 

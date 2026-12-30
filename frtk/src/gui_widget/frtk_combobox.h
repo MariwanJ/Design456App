@@ -32,25 +32,31 @@
 //  Author :Mariwan Jalal    mariwan.jalal@gmail.com
 //
 
-#ifndef FRTK_POPUP_OPTION_BUTTON_H
-#define FRTK_POPUP_OPTION_BUTTON_H
+#ifndef FRTK_COMBOBOX_H
+#define FRTK_COMBOBOX_H
 
 #include <frtk.h>
+#include <fr_core.h>
+#include <map>
 #include <gui_widget/frtk_button.h>
+#include <gui_widget/frtk_listbox.h>
 #include <gui_widget/frtk_draw.h>
 
 namespace FR {
     // Popup Option Button - Shows a list of option buttons when clicked
     // Similar to the grid size selector shown in the image
-    class FRTK_API Frtk_PopupOptionButton : public Frtk_Button {
+    class FRTK_API Frtk_ComboBox : public Frtk_Button {
     public:
         // Constructor
-        Frtk_PopupOptionButton(NVGcontext* vg, float x, float y, float w, float h, std::string label = "Options", BOX_TYPE b = FRTK_UP_BOX);
-
-        virtual  ~Frtk_PopupOptionButton();
+        Frtk_ComboBox(NVGcontext* vg, float x, float y, float w, float h, std::string label = "Options", BOX_TYPE b = FRTK_UP_BOX);
 
         // Set the list of options (labels and values)
-        void setOptions(const std::vector<std::pair<std::string, float>>& options);
+        void setOptions(const std::vector<ListboxComboBoxOption_t>& options);
+
+        // Add an item (-1 = at the end) or remove one. An open popup is closed.
+        void addItem(const ListboxComboBoxOption_t& item, int index = -1);
+        bool removeItem(int index);
+        int itemCount() const;
 
         // Get the selected value
         float getValue() const;
@@ -59,8 +65,8 @@ namespace FR {
         // Get the selected label
         const std::string& getSelectedLabel() const;
 
-        // Set a callback when an option is selected
-        void setCallback(Callback cb);
+        // Rows shown in the popup before it scrolls (default 8)
+        void maxVisibleRows(int rows);
 
         // Show the popup
         void showPopup();
@@ -78,22 +84,20 @@ namespace FR {
     protected:
         virtual void draw() override;
         virtual int handle(int e) override;
-//        virtual void drawLabel() override;
 
     private:
         // Draw the popup window with option buttons
         void drawPopupWindow();
 
-        // Draw a single option button
-        void drawOptionButton(NVGcontext* vg, float x, float y, float w, float h,
-                              const std::string& label, float value, bool isSelected, bool isHovered);
-
         // Handle popup window events
         int handlePopupEvents(int e);
 
         // Data members
-        float m_optionBTNheight;
-        std::vector<std::pair<std::string, float>> m_options;
+        int m_maxVisibleRows;
+        std::shared_ptr<Frtk_ListBox> m_popupList;
+        std::vector<ListboxComboBoxOption_t> m_options;
+        std::map<std::string, int> m_icons; // path -> NanoVG image, so each file loads once
+        int loadIcon(const std::string& path);
         size_t m_selectedValue;
         bool m_popupVisible;
         bool m_isHovered;
@@ -101,7 +105,9 @@ namespace FR {
         int m_lastPopupMouseY;
         std::shared_ptr<Frtk_Vwin> m_popupWindow;
         Callback m_popupCallback;
+        // Keeps a closed popup alive while one of its buttons may still be running
+        std::shared_ptr<Frtk_Vwin> m_closedWindow;
     };
 }
 
-#endif // FRTK_POPUP_OPTION_BUTTON_H
+#endif // FRTK_COMBOBOX_H

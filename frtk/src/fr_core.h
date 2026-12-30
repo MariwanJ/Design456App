@@ -485,6 +485,13 @@ namespace FR {
         float opacity;
     } iconImageSize_t;
 
+    struct ListboxComboBoxOption_t
+    {
+        std::string label;
+        float value;
+        std::string iconPath;
+    };
+
     extern float mouseClickCircleRadius;
 
 

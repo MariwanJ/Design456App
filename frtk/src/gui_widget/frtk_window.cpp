@@ -119,6 +119,9 @@ namespace FR {
         this can change later as children get focus. current and prev will be the same here
         */
         //global variables
+        // Clear keyboardOwner if it points to this window (re-initialization)
+        if (g_focusedWdgt.keyboardOwner == this)
+            g_focusedWdgt.keyboardOwner = nullptr;
         g_focusedWdgt.current = this;
         g_focusedWdgt.prev = this;
         // widgets specific variables

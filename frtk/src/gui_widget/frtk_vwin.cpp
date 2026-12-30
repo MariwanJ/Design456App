@@ -131,6 +131,9 @@ namespace FR {
         this can change later as children get focus. current and prev will be the same here
         */
         //global variables
+        // Clear keyboardOwner if it points to this window (re-initialization)
+        if (g_focusedWdgt.keyboardOwner == this)
+            g_focusedWdgt.keyboardOwner = nullptr;
         g_focusedWdgt.current = this;
         g_focusedWdgt.prev = this;
 
@@ -189,7 +192,7 @@ namespace FR {
             if (mouseIsInside && g_focusedWdgt.keyboardOwner != this)
             {
                 // Window gains keyboard
-                if (g_focusedWdgt.keyboardOwner)
+                if (g_focusedWdgt.keyboardOwner && g_focusedWdgt.keyboardOwner->parent() != nullptr)
                     g_focusedWdgt.keyboardOwner->m_guiWindow->handle(FR_UNFOCUS);
 
                 g_focusedWdgt.keyboardOwner = this;
@@ -265,6 +268,11 @@ namespace FR {
             g_focusedWdgt.keyboardOwner = nullptr;
             g_focusedWdgt.prev = g_focusedWdgt.current;
             g_focusedWdgt.current = nullptr;
+        }
+        else if (g_focusedWdgt.keyboardOwner && g_focusedWdgt.keyboardOwner->parent() != nullptr) {
+            // keyboardOwner is not this window, but it might be invalid
+            // Clear it to prevent accessing invalid widgets
+            g_focusedWdgt.keyboardOwner = nullptr;
         }
     }
 

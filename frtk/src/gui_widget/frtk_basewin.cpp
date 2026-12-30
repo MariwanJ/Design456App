@@ -30,7 +30,7 @@
 namespace FR {
 
     Frtk_BaseWin::Frtk_BaseWin(float X, float Y, float W, float H, std::string lbl, BOX_TYPE b, bool hasHeader) :
-        Frtk_Widget(X, Y, W, H, lbl, b), m_hasHeader(hasHeader) {
+        Frtk_Widget(X, Y, W, H, lbl, b), m_hasHeader(hasHeader), m_guiWindow(nullptr){
         init();
         m_data.fontBold = 0;
         m_data.fontEmoji = 0;
