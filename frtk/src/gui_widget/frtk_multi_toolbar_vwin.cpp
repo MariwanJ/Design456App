@@ -78,6 +78,9 @@ namespace FR {
 
         for (const auto& item : btns)
         {
+
+
+
             // Horizontal toolbar: move to the next row if the button
             // would exceed the available width.
             if (m_horizontal)
@@ -99,7 +102,6 @@ namespace FR {
             }
 
             std::shared_ptr<Frtk_Button> btn;
-
             switch (m_buttonsType)
             {
             case FRTK_LIGHT_BUTTON:

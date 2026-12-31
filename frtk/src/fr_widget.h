@@ -275,6 +275,8 @@ namespace FR {
 
         virtual void lblDraw(void);
         virtual void lblredraw(void);
+        virtual void toolTipsdraw();
+
         std::shared_ptr<Fr_Label> m_label;  //I think it should be global : TODO: Checkme!!
 
         /** BoundBox for all objects */

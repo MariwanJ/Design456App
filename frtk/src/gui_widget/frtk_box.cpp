@@ -27,6 +27,7 @@
 
 #include <gui_widget/frtk_box.h>
 #include <gui_widget/frtk_draw.h>
+#include <gui_widget/frtk_tooltip.h>
 
 // class constructor
 namespace FR {
@@ -81,7 +82,11 @@ namespace FR {
         }
 
         draw_focus();
+        if (m_active && !m_tooltips.empty() && isMouse_inside()){
+            frtk_tooltip::request(this, m_tooltips, absX(), absY() + m_h + 4.0f);
+        }
     }
+
     int Frtk_Box::handle(int e)
     {
         //just as a reminder YOU SHOULD ALWAYS RUN THIS CHECK:

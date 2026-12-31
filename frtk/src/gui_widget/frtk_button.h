@@ -33,13 +33,13 @@
 
 namespace FR {
 
-   
+
     class FRTK_API  Frtk_Button : public Frtk_Box
     {
     public:
         Frtk_Button(NVGcontext*vg, float x , float y , float w , float h , std::string l="Button", BOX_TYPE b = FRTK_UP_BOX);
 
-        
+
         void name(const std::string& name);
         const std::string& name(void);
         void tooltips(const std::string& val);
@@ -55,12 +55,10 @@ namespace FR {
         virtual void draw() override;
         virtual int  handle(int e) override;
 
-        //Either 0 or 1 
-        uint8_t m_value;   
+        //Either 0 or 1
+        uint8_t m_value;
         uint8_t m_oldValue;
         std::string m_name;
-        std::string m_tooltips; // not implemented yet.
-
     };
 }
 #endif // FL_BUTTON_H

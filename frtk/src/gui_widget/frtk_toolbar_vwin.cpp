@@ -80,15 +80,14 @@ namespace FR {
         //  will always run this even if it is not required. we need a better solution
         //  FIXME: 2026-12-27
 
-        //if (m_horizontal)
-        //    FRTK_CORE_APP_ASSERT((m_w) >= ((float)btns.size() * FRTK_TOOLBAR_HEIGHT));
-        //else
-        //    FRTK_CORE_APP_ASSERT((m_h) >= ((float)btns.size() * FRTK_TOOLBAR_HEIGHT));
+        if (m_horizontal)
+            FRTK_CORE_APP_ASSERT((m_w) >= ((float)btns.size() * FRTK_TOOLBAR_HEIGHT));
+        else
+            FRTK_CORE_APP_ASSERT((m_h) >= ((float)btns.size() * FRTK_TOOLBAR_HEIGHT));
 
         bool first = false;
         for (const auto& item : btns) {
             std::shared_ptr<Frtk_Button> btn;
-
             switch (m_buttonsType) {
             case FRTK_LIGHT_BUTTON: {
                 btn = std::make_shared<Frtk_Light_Button>(m_vg, btnDim.pos.x, btnDim.pos.y + m_padding, item.size.w, item.size.h, item.lbl);

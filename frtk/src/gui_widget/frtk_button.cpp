@@ -29,7 +29,7 @@
 
 namespace FR {
     Frtk_Button::Frtk_Button(NVGcontext* vg, float x, float y, float w, float h, std::string l, BOX_TYPE b) :
-        Frtk_Box(vg, x, y, w, h, l, b), m_value(-1), m_name(""), m_tooltips("")
+        Frtk_Box(vg, x, y, w, h, l, b), m_value(-1), m_name("")
     {
         FRTK_CORE_APP_ASSERT(vg != NULL);
         m_value = m_oldValue = 0;

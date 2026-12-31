@@ -37,6 +37,7 @@
 
 #include <fr_window.h>
 #include <fr_widget.h>
+#include <gui_widget/frtk_tooltip.h>
 
 #if 0  //just for developing phase .. remove it when you are done with frtk gui toolkit
 #include <gui_widget/examples/demo2.h>
@@ -572,6 +573,7 @@ namespace FR {
         for (auto guiWin : m_frtkWindow) {
             guiWin->draw();
         }
+        frtk_tooltip::draw(m_nvgContext, static_cast<float>(w()), static_cast<float>(h()));
         nvgEndFrame(m_nvgContext);
         return 0;
     }

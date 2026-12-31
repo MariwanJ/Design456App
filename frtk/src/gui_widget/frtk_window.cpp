@@ -27,6 +27,8 @@
 
 #include<gui_widget/frtk_window.h>
 #include <gui_widget/frtk_draw.h>
+#include <gui_widget/frtk_tooltip.h>
+
 #include <frtk.h>
 namespace FR {
     static void error_callback(int error, const char* description)
@@ -109,6 +111,9 @@ namespace FR {
         m_guiWindow->draw_children();
         if (!m_label.empty())
             drawLabel();
+
+        //frtk_tooltip::draw(m_vg, static_cast<float>(w()), static_cast<float>(h()));
+
         draw_focus();
     }
     void Frtk_Window::init(void) {

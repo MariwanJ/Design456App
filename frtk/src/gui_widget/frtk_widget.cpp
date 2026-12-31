@@ -31,6 +31,7 @@
 
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include <stb_image_write.h>
+#include <gui_widget/frtk_tooltip.h>
 
 namespace FR {
     //Default callback function.Replace with your custom callback.Arguments are possible.
@@ -44,7 +45,7 @@ namespace FR {
 
     Fr_Window* Frtk_Widget::m_mainWindow = nullptr;
     Frtk_Widget::Frtk_Widget(float X, float Y, float W, float H, std::string label, BOX_TYPE b) :m_x(X), m_y(Y), m_w(W), m_h(H),
-        m_label(label), m_wdgType(FRTK_WIDGET), m_boxType(b), m_has_focus(false), m_cornerRadius(0.0f),
+        m_label(label), m_wdgType(FRTK_WIDGET), m_boxType(b), m_has_focus(false), m_cornerRadius(0.0f), m_tooltips(""),
         m_Image(nullptr), m_cellStyle(FR_IMG_LEFT_TO_TEXT), m_linkToMainWindow(nullptr),
         m_visible(true), m_dragging(false), m_active(true),
         m_cantake_focus(true), m_vg(NULL), m_linkTofrtkWindow(nullptr),
@@ -174,8 +175,8 @@ namespace FR {
     }
 
     bool Frtk_Widget::take_focus() {
-        if (!can_focus()) 
-            return false; 
+        if (!can_focus())
+            return false;
 
         if (g_focusedWdgt.current == this)
             return true;
@@ -211,8 +212,8 @@ namespace FR {
         if (!m_has_focus)
             return;
 
-        draw_box(m_vg, t, { {X,Y},{W,H} }, m_cornerRadius, FRTK_NORMAL_BORDER, 
-            nvgRGBAf(0, 0.501f, 1.0f, 1.0f), 
+        draw_box(m_vg, t, { {X,Y},{W,H} }, m_cornerRadius, FRTK_NORMAL_BORDER,
+            nvgRGBAf(0, 0.501f, 1.0f, 1.0f),
             nvgRGBAf(m_bkg_color.r, m_bkg_color.g, m_bkg_color.b, m_bkg_color.a), true);
 
         nvgBeginPath(m_vg);
@@ -224,7 +225,7 @@ namespace FR {
     void Frtk_Widget::draw_focus(BOX_TYPE t, float X, float Y, float W, float H, glm::vec4 bkg) {
         if (!m_has_focus)
             return;
-        draw_box(m_vg, t, { {X,Y},{W,H} }, m_cornerRadius, FRTK_NORMAL_BORDER, 
+        draw_box(m_vg, t, { {X,Y},{W,H} }, m_cornerRadius, FRTK_NORMAL_BORDER,
             nvgRGBAf(0, 0.501f, 1.0f, 1.0f),
             nvgRGBAf(bkg.r, bkg.g, bkg.b, bkg.a), true);
     }
@@ -240,6 +241,11 @@ namespace FR {
         m_font.Rotate = rotateAngle;
         if (m_linkTofrtkWindow)
             drawTextInBox(m_vg, m_label, m_font, true, m_linkTofrtkWindow->getFontData());
+    }
+    void Frtk_Widget::draw_tooltips()
+    {
+
+
     }
     bool Frtk_Widget::hasChildren() {
         //You must override this if your widget is a group widget
@@ -377,7 +383,7 @@ namespace FR {
             m_Image = std::make_shared< iconImageSize_t>();
             m_Image = { 0 };
         }
-        
+
         m_Image->dim.pos.x = X;
         m_Image->dim.pos.y = Y;
         m_Image->dim.size.w = W;
@@ -449,7 +455,7 @@ namespace FR {
             m_Image = std::make_shared<iconImageSize_t>();
             m_Image = { 0 };
         }
-            
+
         m_Image->dim.size.w = float(w);
         m_Image->dim.size.h = float(h);
 
@@ -605,11 +611,11 @@ namespace FR {
         throw NotImplementedException();
         // default: do nothing
     }
-    font_t& Frtk_Widget::getFont() { 
-        return m_font; 
+    font_t& Frtk_Widget::getFont() {
+        return m_font;
     }
-    const font_t& Frtk_Widget::getFont() const { 
-        return m_font; 
+    const font_t& Frtk_Widget::getFont() const {
+        return m_font;
     }
 
     bool Frtk_Widget::visible() const {

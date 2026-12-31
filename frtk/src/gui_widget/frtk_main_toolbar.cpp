@@ -101,35 +101,35 @@ namespace FR {
 
     std::shared_ptr<Frtk_ToolBarVwin> Fr_Window::createMainToolbar() {
         std::vector<toolbBTN_t> tools1 = {
-        {"New",                                                                         // std::string lbl
+        {"",                                                                         // std::string lbl
         "New",                                                                          //std::string name
+        "New",                                                                          //std::string tooltips;
         {FRTK_TOOLBAR_BUTTON_HEGHT,FRTK_TOOLBAR_BUTTON_HEGHT},                          //dimSize_float_t size
         iconPath + "/32x32/" + "Folder-Create-32x32.png",                               //std::string icon
         [this](Frtk_Widget& w) { this->mainToolbar_callback(FR_FILE_NEW); },            //Frtk_Widget::Callback callback_
-        FRTK_UP_BOX,                                                                    //WIDGTYPE boxType
-        "",                                                                             //std::string tooltips;  //not implemented y
+        FRTK_UP_BOX                                                                     //WIDGTYPE boxType
         },
-        { "Open",
+        { "",
+         "Open",
          "Open",
         {FRTK_TOOLBAR_BUTTON_HEGHT,FRTK_TOOLBAR_BUTTON_HEGHT},
         iconPath + "/32x32/" + "Folder-Open-32x32.png",
         [this](Frtk_Widget& w) { this->mainToolbar_callback(FR_FILE_OPEN); },
-        FRTK_UP_BOX,
-        "" },
-        { "Close",
+        FRTK_UP_BOX},
+        { "",
+         "Close",
          "Close",
          {FRTK_TOOLBAR_BUTTON_HEGHT,FRTK_TOOLBAR_BUTTON_HEGHT},
          iconPath + "/32x32/" + "Folder-Close-32x32.png",
          [this](Frtk_Widget& w) { this->mainToolbar_callback(FR_FILE_CLOSE); },
-         FRTK_UP_BOX,
-         "" },
-        { "Save",
+         FRTK_UP_BOX},
+        { "",
+        "Save",
         "Save",
         {FRTK_TOOLBAR_BUTTON_HEGHT,FRTK_TOOLBAR_BUTTON_HEGHT},
         iconPath + "/32x32/" + "Save-32x32.png",
         [this](Frtk_Widget& w) { this->mainToolbar_callback(FR_FILE_CLOSE); },
-        FRTK_UP_BOX,
-        "" },
+        FRTK_UP_BOX},
         };
         std::shared_ptr<Frtk_ToolBarVwin>tb1 = std::make_shared<Frtk_ToolBarVwin>(0.0f, 21.0f, w(), FRTK_TOOLBAR_HEIGHT, "", tools1, true);
         tb1->widgetType(FRTK_TOOLBARWIN);
@@ -140,39 +140,40 @@ namespace FR {
         std::vector<toolbBTN_t> tools2 = {
             {"",                                                                                                // std::string lbl
             "Mesh",                                                                                             //std::string name
+            "Mesh",                                                                                             //std::string tooltips;
             {FRTK_TOOLBAR_BUTTON_HEGHT,FRTK_TOOLBAR_BUTTON_HEGHT},                                              //dimSize_float_t size
-            iconPath + "/32x32/" + "SelectionModeBody.png",                                                                 //std::string icon
+            iconPath + "/32x32/" + "SelectionModeBody.png",                                                     //std::string icon
             [this](Frtk_Widget& w) { this->selectionToolbar_callback(FR_SELECTION_MESH); },                     //Frtk_Widget::Callback callback_
-            FRTK_FLAT_BOX,                                                                                      //BOX_TYPE boxType
-            ""},                                                                                                //std::string tooltips;  //not implemented y
+            FRTK_FLAT_BOX},
             {"",
+            "Face",
             "Face",
             {FRTK_TOOLBAR_BUTTON_HEGHT,FRTK_TOOLBAR_BUTTON_HEGHT},
             iconPath + "/32x32/" + "SelectionModeFace.png",
             [this](Frtk_Widget& w) { this->selectionToolbar_callback(FR_SELECTION_FACE); },
-            FRTK_FLAT_BOX,
-            ""},
+            FRTK_FLAT_BOX},
             {"",
+            "Edge",
             "Edge",
             {FRTK_TOOLBAR_BUTTON_HEGHT,FRTK_TOOLBAR_BUTTON_HEGHT},
             iconPath + "/32x32/" + "SelectionModeEdges.png",
             [this](Frtk_Widget& w) { this->selectionToolbar_callback(FR_SELECTION_EDGE); },
-            FRTK_FLAT_BOX,
-            ""},
+            FRTK_FLAT_BOX},
             {"",
+            "Vertex",
             "Vertex",
             {FRTK_TOOLBAR_BUTTON_HEGHT,FRTK_TOOLBAR_BUTTON_HEGHT},
             iconPath + "/32x32/" + "SelectionModeVertex.png",
             [this](Frtk_Widget& w) { this->selectionToolbar_callback(FR_SELECTION_VERTEX); },
-            FRTK_FLAT_BOX,
-            ""},
+            FRTK_FLAT_BOX},
         };
-        std::shared_ptr<Frtk_ToolBarVwin> tb2 = std::make_shared<Frtk_ToolBarVwin>(w() / 2 - FRTK_TOOLBAR_HEIGHT * 2,
-            21.0f + FRTK_TOOLBAR_HEIGHT,
-            FRTK_TOOLBAR_HEIGHT * 4 + FRTK_TOOLBAR_HEIGHT / 2,
-            FRTK_TOOLBAR_HEIGHT, "",
-            tools2, true,
-            FRTK_FLAT_BOX, FRTK_TOGGLE_BUTTON);
+        std::shared_ptr<Frtk_ToolBarVwin> tb2 =
+            std::make_shared<Frtk_ToolBarVwin>(w() / 2 - FRTK_TOOLBAR_HEIGHT * 2,
+                                                    21.0f + 4*FRTK_TOOLBAR_HEIGHT,
+                                                    FRTK_TOOLBAR_HEIGHT * 4 + FRTK_TOOLBAR_HEIGHT / 2,
+                                                    FRTK_TOOLBAR_HEIGHT, "",
+                                                    tools2, true,
+                                                    FRTK_FLAT_BOX, FRTK_TOGGLE_BUTTON);
         size_t childrens = tb2->m_guiWindow->getChildrenNo();
         for (size_t i = 0; i < childrens; ++i) {
             std::shared_ptr<Frtk_Toggle_Button> child = std::dynamic_pointer_cast<Frtk_Toggle_Button>(tb2->m_guiWindow->getChildAt(i));

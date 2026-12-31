@@ -51,7 +51,7 @@ namespace FR {
     static_assert(false, "ERROR: nvgRGBA (integer RGBA) is forbidden. " \
                          "Use nvgRGBAf(float r,g,b,a) or glmToNVG(glm::vec4) instead.");
 //***********************************************************************************************************************************
- 
+
     typedef enum FRTK_PICTXT_STYLE
     {	// align() values
         // picture Over Text and (Center, Left & Right)
@@ -121,6 +121,7 @@ namespace FR {
         virtual void draw_focus(BOX_TYPE t, float X, float Y, float W, float H);
         virtual void draw_focus(BOX_TYPE t, float X, float Y, float W, float H, glm::vec4 bkg);
 
+
         virtual void rotateLabel(float angle = 0.0f);
         virtual float lblRotateAngle() const;
 
@@ -156,7 +157,7 @@ namespace FR {
         virtual void  bkg_opacity(float A = 1.0f);
         virtual void  bkg_opacity(uint8_t A = 255);
         virtual float bkg_opacity(void) const;
-        
+
         virtual void x(float v);
         virtual void y(float v);
         virtual void w(float v);
@@ -173,7 +174,7 @@ namespace FR {
         virtual void resize(float X, float Y, float W, float H);
         virtual void position(float X, float Y);
         virtual void size(float W, float H);
-        
+
         void lblAlign(int ALIGN);
         void txtAlign(int ALIGN);
 
@@ -223,7 +224,8 @@ namespace FR {
         virtual void draw(void);
         virtual void drawLabel();
         virtual void drawLabel(float X, float Y, float W, float H = 18.0 * 1.3f, float rotateAngle = 0.0f);
-        
+        virtual void draw_tooltips();
+
         virtual bool hasChildren() ;
 
         virtual int handle(int ev);
@@ -245,6 +247,8 @@ namespace FR {
         glm::vec4 m_borderColor;
         glm::vec4 m_bkg_color;
         bool m_visible;
+
+        std::string m_tooltips;
 
         bool m_dragging;
         WIDGTYPE m_wdgType;
@@ -285,11 +289,11 @@ namespace FR {
     typedef struct {
         std::string lbl;
         std::string name;
+        std::string tooltips;
         dimSize_float_t size;
         std::string icon;
         Frtk_Widget::Callback callback_;
         BOX_TYPE boxType;
-        std::string tooltips; //not implemented yet!!
     }toolbBTN_t;
 
 }

@@ -51,7 +51,7 @@ namespace FR {
         m_WidgType = NODETYPE::FR_WIDGET;   //widget type
         m_tabIndex = -1;
         m_hasTexture = 0;
-        
+
         m_label = std::make_shared<Fr_Label>();
         m_label->label(label);
 
@@ -656,6 +656,11 @@ namespace FR {
     }
 
     void Fr_Widget::lblredraw(void)
+    {
+        //Should be subclassed
+    }
+
+    void Fr_Widget::toolTipsdraw()
     {
         //Should be subclassed
     }
