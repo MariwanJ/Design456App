@@ -356,5 +356,7 @@ namespace FR {
             nvgFill(m_vg);
         }
         drawLabel();
+        draw_focus();
+        draw_tooltips();
     }
 }

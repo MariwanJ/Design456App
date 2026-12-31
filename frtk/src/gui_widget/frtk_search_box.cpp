@@ -79,6 +79,7 @@ namespace FR {
         nvgTextAlign(m_vg, NVG_ALIGN_LEFT | NVG_ALIGN_MIDDLE);
         nvgText(m_vg, m_SearchIconPos.x, m_SearchIconPos.y, cpToUTF8(ICON_SEARCH).c_str(), NULL);
         draw_focus();
+        draw_tooltips();
     }
 
     void Frtk_Search_Box::draw_focus() {

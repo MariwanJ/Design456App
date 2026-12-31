@@ -340,6 +340,7 @@ namespace FR {
         nvgRestore(m_vg);
 
         draw_focus();
+        draw_tooltips();
 
         // Label above the box, left aligned
         if (!m_label.empty()) {

@@ -80,6 +80,7 @@ namespace FR {
 
         drawLabel();
         draw_focus();
+        draw_tooltips();
     }
     int Frtk_Button::handle(int e) {
         if (e == FR_LEFT_PUSH) {

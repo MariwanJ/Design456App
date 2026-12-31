@@ -40,6 +40,8 @@ namespace FR {
         Frtk_Box(NVGcontext* vg, float x , float y , float w , float h , std::string l , BOX_TYPE = FRTK_UP_BOX);
         void applyStyle();
 
+        virtual void draw_tooltips();
+
         void computeBoxLayout();
 
 

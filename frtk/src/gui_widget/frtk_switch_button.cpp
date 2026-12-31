@@ -53,6 +53,7 @@ namespace FR {
         }
         drawLabel();
         draw_focus();
+        draw_tooltips();
     }
     // draw functions: 
     void Frtk_Switch_Button::drawToggleFrame() {

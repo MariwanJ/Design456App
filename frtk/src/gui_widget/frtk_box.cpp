@@ -64,6 +64,13 @@ namespace FR {
         m_font.pos = m_Text.pos;
         m_font.size = m_Text.size;
     }
+    void Frtk_Box::draw_tooltips()
+    {
+        if (m_active && !m_tooltips.empty() && isMouse_inside()){
+            frtk_tooltip::request(this, m_tooltips, absX(), absY() + m_h + 4.0f);
+        }
+    }
+
     void Frtk_Box::draw()
     {
         //always check for all widgets
@@ -82,9 +89,7 @@ namespace FR {
         }
 
         draw_focus();
-        if (m_active && !m_tooltips.empty() && isMouse_inside()){
-            frtk_tooltip::request(this, m_tooltips, absX(), absY() + m_h + 4.0f);
-        }
+        draw_tooltips();
     }
 
     int Frtk_Box::handle(int e)

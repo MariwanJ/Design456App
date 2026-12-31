@@ -88,6 +88,7 @@ namespace FR {
         if (!m_label.empty())
             drawLabel();
         draw_focus();
+        draw_tooltips();
     }
     void Frtk_ToolBar_Button::setThicknessPadding(float padding, float thickness)
     {

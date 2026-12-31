@@ -50,6 +50,7 @@ namespace FR {
         }
         drawLabel();
         draw_focus();
+        draw_tooltips();
     }
 
     // Draw functions : 

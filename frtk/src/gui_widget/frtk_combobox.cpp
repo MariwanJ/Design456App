@@ -325,6 +325,7 @@ namespace FR {
         if (!m_options.empty())
             drawIcon(m_vg, loadIcon(m_options[m_selectedValue].iconPath), m_x, m_y, m_h, m_active ? 1.0f : 0.5f);
         draw_focus();
+        draw_tooltips();
     }
     // Handle events
     int Frtk_ComboBox::handle(int e)
